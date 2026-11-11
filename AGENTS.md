@@ -159,6 +159,13 @@ and `modules/darwin/home/headless.nix` in `flake.nix`:
   `sudo launchctl kickstart system/org.nixos.auto-rebuild`
   (a switch from remote `main`, as at 06:30)
   and `sudo launchctl kickstart -k system/org.nixos.batt`.
+- GitHub and commit signing use lenis's own key, `~/.ssh/id_ed25519_lenis`
+  (`modules/darwin/home/headless.nix`, listed in `flake.nix`):
+  behind a locked screen 1Password's agent refuses to sign.
+  it opens nothing until its public half is registered at GitHub,
+  as an authentication key, a signing key or both,
+  and deleting it there revokes it.
+  once approved, anything running
 - A launchd agent sleeps the display at login (`lock-at-login`),
   which locks the screen:
   until the display slept by itself.
