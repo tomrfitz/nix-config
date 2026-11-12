@@ -172,6 +172,13 @@ and `modules/darwin/home/headless.nix` in `flake.nix`:
   as an authentication key, a signing key or both,
   and deleting it there revokes it.
   once approved, anything running
+- It has `~/Documents/notes` through iCloud and `$NOTES`,
+  but not the notes repo step or the `notes-sync` agent
+  (`modules/darwin/home/headless.nix` turns both off):
+  from the 06:30 daemon, git's first read under `~/Documents` waited on macOS's
+  Documents-folder prompt and hung the switch for 13 hours (2026-11-11).
+  Activation that runs unattended must stay out of `~/Documents`,
+  `~/Desktop` and `~/Downloads`.
 - A launchd agent sleeps the display at login (`lock-at-login`),
   which locks the screen:
   until the display slept by itself.
