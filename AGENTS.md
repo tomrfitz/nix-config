@@ -198,6 +198,9 @@ sshd takes keys only on every Mac (`security.nix`);
 the key is the one in `flake.nix`, served from `/etc/ssh`.
 which is too slow for Screen Sharing:
 use `vnc://lenis.local` on the same network.
+seen 2026-11-10 with the firewall on and off).
+The application firewall lets sshd through:
+over the tailnet ssh reached both Macs with it on.
 
 The `justfile` is the agents' command surface for checks; it has no switch,
 rollback or lock-bump recipes.
