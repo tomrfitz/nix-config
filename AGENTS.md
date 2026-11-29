@@ -318,8 +318,8 @@ modules/
   the same `config/agents.md` (`omp.nix`); its memory settings (Mnemopi,
   auto-retain off) live in its own `~/.omp/agent/config.yml`
 - Claude Code plugins: `enabledPlugins` in `config/claude-settings.json`,
-  from Anthropic's built-in plugin directory
-  (Obsidian, Cloudflare); Claude Code only, so omp and pi don't see them
+  from Anthropic's built-in plugin directory (Obsidian); Claude Code only,
+  so omp and pi don't see them
 - MCP servers: `programs.mcp`
   (Claude Code picks them up via `enableMcpIntegration`);
   the Zotero server, its CLI
@@ -328,7 +328,9 @@ modules/
   which also merges the server into the Claude desktop app's config on darwin;
   the Lunch Money server in `modules/shared/home/lunchmoney.nix`,
   which only sessions started in `~/Documents/finance` load
-  (activation writes that folder's `.mcp.json` and `.claude/settings.json`).
+  (activation writes that folder's `.mcp.json` and `.claude/settings.json`);
+  Cloudflare's remote server, which also serves Cloudflare's skills,
+  in `modules/shared/home/claude-code.nix`.
   Nothing else is declared:
   the `claude.ai <name>` servers are the account's connectors,
   added and removed at claude.ai

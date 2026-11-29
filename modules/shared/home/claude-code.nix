@@ -29,6 +29,14 @@ in
     enableMcpIntegration = true;
   };
 
+  # Cloudflare's remote server serves its API, docs and its skills (as MCP
+  # resources), so it replaces the Cloudflare plugin, which bundled the same
+  # skills and listed each twice. Sign in once through /mcp.
+  programs.mcp = {
+    enable = true;
+    servers.cloudflare.url = "https://mcp.cloudflare.com/mcp";
+  };
+
   home.file = {
     # settings.json links out of the store into the working tree, not through
     # `settings`: Claude Code writes it at runtime (/effort, /model, permission
