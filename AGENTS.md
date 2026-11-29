@@ -613,8 +613,7 @@ Acceptable for an interim setup.
 Decided 2026-09-26: an i5-12400 box with direct-attached mergerfs + SnapRAID
 storage, reusing the GTX 1070 for light ollama.
 Parts, storage layout and steps: TODO.md § Phase 2; the plan of record
-(prices, migration runbook)
-is a Claude Doc linked from the user's private notes.
+(prices, migration runbook) is in the user's private notes.
 Tailscale carries over unchanged.
 
 ## Automation
