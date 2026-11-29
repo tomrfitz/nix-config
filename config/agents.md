@@ -249,9 +249,9 @@ be understandable and contributable by others.
   A change that encodes a decision
   (retiring a host, changing a status) is the user's call: raise it instead.
 
-- When the topic shifts or the session grows long
-  (around 300k tokens),
-  propose a handoff (`/handoff` where available) and a fresh session.
+- When the topic shifts, or the session grows long enough
+  that the harness would soon compact it, propose a handoff
+  (`/handoff` where available) and a fresh session.
 
 - Distinguish facts (test status, file paths) from understanding
   (why a design decision was made, what the user's goals are)
