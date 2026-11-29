@@ -90,14 +90,16 @@ be understandable and contributable by others.
 - The user's machines are declarative
   (nix, home-manager, a per-project flake and direnv).
   Use the tools the dev shell puts on `PATH`; never install imperatively
-  (`uvx`, `uv tool install`, `pip install`, `npm install -g`, `cargo install`,
+  (`uv tool install`, `pip install`, `npm install -g`, `cargo install`,
   `brew install`).
   If a tool is missing, ask for it to be added to the flake or nix config.
 - For a one-off instrument
   (a benchmark, profiler or database),
-  `nix shell nixpkgs#<tool> -c <cmd>` is fine:
+  prefer `nix shell nixpkgs#<tool> -c <cmd>`:
   the system registry pins `nixpkgs` to the system's own nixpkgs,
   and nothing lands in a profile.
+  For a Python tool or library nixpkgs lacks,
+  `uvx` or `uv run --with` is the same kind of one-off.
   A tool a project needs again belongs in its devShell.
 - Understand which commands are idempotent
   (read-only queries, formatting checks)

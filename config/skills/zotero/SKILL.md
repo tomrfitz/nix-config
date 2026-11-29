@@ -65,7 +65,8 @@ Use `zotero-cli --json`:
   then `zotero-cli attach <KEY> --file <path> [--filename <name>]`.
 - `zotero-cli collections manage --item-keys <a,b> --add-to <KEY> --remove-from <KEY>`.
 - If the wrapper isn't on PATH:
-  `uv tool uvx --from 'zotero-mcp-server[pdf]@latest' zotero-cli`.
+  `uvx --from 'zotero-mcp-server[pdf]@latest' zotero-cli`
+  (what the wrapper in `zotero.nix` runs).
 - `zotero_set_item_parent` moves an attachment under another item
   and keeps its annotations; the attachment leaves its collection by itself.
   `zotero_delete_item` moves items to the trash, which is recoverable.
