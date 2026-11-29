@@ -1,14 +1,14 @@
 ---
 name: land
 description: Shape the dirty working tree into topic commits built from hunks, gate each commit on exactly the staged tree, and push only when asked. Run only when the user asks to commit or land work.
-disable-model-invocation: true
 ---
 
 # Land
 
 Turn the dirty tree into a short series of topic-coherent commits on `main`.
 No landing branches: the reflog is the rollback,
-and CI runs only on `main` pushes.
+and CI runs on pushes to `main` and on pull requests,
+so a pushed branch on its own gets none.
 Amending unpushed commits is fine.
 
 ## 1. Survey and propose
@@ -57,10 +57,12 @@ Fix and restage until it passes.
 
 - Commit with an imperative subject of about 50 characters,
   adding a body only when it explains why.
-  Signing goes through 1Password's `op-ssh-sign` without a prompt.
-  If it fails because 1Password is locked
-  ("failed to fill whole buffer"),
-  ask the user to unlock it; don't commit with `--no-gpg-sign`.
+  Commits are signed by default.
+  On fortis signing goes through 1Password's `op-ssh-sign`
+  (`modules/darwin/home/git.nix`); if it fails because 1Password is locked
+  ("failed to fill whole buffer"), ask the user to unlock it. lenis signs with
+  its own key through `ssh-keygen` (`modules/darwin/home/headless.nix`).
+  Never commit with `--no-gpg-sign`.
 - Before the first commit, back up the worktree
   (`rsync -a --exclude .git ./ <scratch>/tree/`).
   After each commit,
