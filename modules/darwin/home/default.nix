@@ -24,6 +24,14 @@
     SCRNSHT = "$HOME/Documents/Screenshots/";
   };
 
+  # ── SSH ──────────────────────────────────────────────────────────────
+  # Apple's /etc/ssh/crypto.conf prepends classical P-256 KEX ahead of ML-KEM.
+  # ~/.ssh/config is read first, so these values win over it.
+  programs.ssh.settings."*" = {
+    KexAlgorithms = "-ecdh-sha2-nistp256";
+    HostKeyAlgorithms = "ssh-ed25519-cert-v01@openssh.com,ssh-ed25519";
+  };
+
   # ── Karabiner-Elements ──────────────────────────────────────────────
   # Karabiner rewrites its config in-place (unlinking symlinks), so we
   # copy instead of symlinking to avoid home-manager backup conflicts.
