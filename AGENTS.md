@@ -24,10 +24,10 @@ The primary config target is `fortis`.
 `fortis` takes the whole `mac` profile in `flake.nix`:
 every cask and App Store app, paneru and the desktop home modules.
 `lenis` is headless and holds as little as it can
-(see Headless Macs):
+(see Charge limiters and headless Macs):
 in `flake.nix` it replaces the profile's modules with `batt.nix`,
 `headless.nix` and a home list without `desktop.nix`.
-Each Mac has one charge limiter (see Charge limiters).
+Each Mac has one charge limiter (same section).
 `trfnix` is a real NixOS install useful for prototyping NixOS service configs
 (and the only host that exercises the Linux desktop modules);
 it has been powered off since ~2026-03, so the daily pipeline only evaluates it.
@@ -107,115 +107,24 @@ App Store apps install and upgrade at every activation through nix-darwin's
 `programs.mas` (`mas.nix`).
 A cask upgrade can quit its running app, and `.pkg` casks ask for Touch ID.
 
-### Charge limiters
+### Charge limiters and headless Macs
 
-`fortis` uses BatFi (cask), which needs a GUI session.
-A Mac that lists `modules/darwin/system/batt.nix` in `flake.nix`
-(`lenis`, headless)
-runs [batt](https://github.com/charlie0129/batt) instead,
-and `homebrew.nix` drops BatFi there. batt is a Homebrew formula
-(not in nixpkgs, checked 2026-11-10);
-nix-darwin runs its daemon
-(`org.nixos.batt`, log `/var/log/batt.log`)
-in place of the formula's `sudo brew services start batt`.
-Never start both.
-
-- The limit is `settings.limit` in `batt.nix`.
-  Every daemon start writes it over `/etc/batt.json`,
-  so `batt limit N` and `batt disable --for=1d` last
-  until the next start. batt's own default is 80%.
-- A brew upgrade leaves the old daemon running until a restart
-  or `sudo launchctl kickstart -k system/org.nixos.batt`.
-- On a first switch launchd loads the daemon before brew installs batt;
-  the start script polls for the binary
-  (`wait4path` rechecks only when the mount table changes,
-  so it never saw the install and the daemon hung on lenis, 2026-11-10).
-- batt's docs say to turn off Optimized Battery Charging in System Settings.
-- macOS 27 needs batt 0.9 or later,
-  which sets the limit through macOS's own charge limit (upper limit only).
-  0.8.0 starts, reports `Control mode: unsupported` and limits nothing.
-  After a daemon start macOS takes about a minute to apply the target; above it,
-  the Mac drains the battery to the target while plugged in.
-
-### Headless Macs
-
-`lenis` is always on and driven from `fortis`
-(Rex, SSH, Screen Sharing), with its lid open and the display asleep.
-It lists `modules/darwin/system/headless.nix`
-and `modules/darwin/home/headless.nix` in `flake.nix`:
-
-- It installs three casks
-  (1Password, ChatGPT and Claude; `homebrew.casks` in `headless.nix`),
-  no App Store apps, no window manager and none of `desktop.nix`
-  (Zed, Zen, Ghostty, Zotero and its MCP server, GUI apps, fonts).
-  an app comes back by being named there, when missed.
-  `EDITOR` is `emacsclient -t`.
-- It never sleeps and restarts after a freeze.
-  `power.sleep.computer` runs `systemsetup`,
-  which left the battery profile at one minute,
-  so `headless.nix` also runs `pmset -a sleep 0`:
-  lenis idle-slept during a power interruption and then stayed asleep on AC,
-  surfacing only in background wakes, until something declared user activity
-  (2026-11-11; `caffeinate -u -t 20` over SSH during one of those wakes gave the
-  full wake, as a keypress would).
-  Without AC it now runs until the battery is empty.
-  This MacBook has no restart-after-power-failure setting
-  (`pmset -g cap` lists no `autorestart`);
-  an Apple silicon laptop starts when power is connected.
-- sudo asks for the password in the terminal, with no Touch ID:
-  from a shell inside the GUI session (Rex) the prompt waits on the locked
-  Two commands need no password:
-  `sudo launchctl kickstart system/org.nixos.auto-rebuild`
-  (a switch from remote `main`, as at 06:30)
-  and `sudo launchctl kickstart -k system/org.nixos.batt`.
-- Tailscale is nixpkgs' `tailscaled` as a root daemon (`services.tailscale`),
-  not the app, which
-  [runs only after a login](https://tailscale.com/kb/1065/macos-variants).
-  It can't use exit nodes and has no GUI;
-  nix-darwin points `ts.net` lookups at MagicDNS (`/etc/resolver/ts.net`).
-  Rex keeps its own tailnet node (`<host>-rex`), separate from both.
-- GitHub and commit signing use lenis's own key, `~/.ssh/id_ed25519_lenis`
-  (`modules/darwin/home/headless.nix`, listed in `flake.nix`):
-  behind a locked screen 1Password's agent refuses to sign.
-  it opens nothing until its public half is registered at GitHub,
-  as an authentication key, a signing key or both,
-  and deleting it there revokes it.
-  once approved, anything running
-- It has `~/Documents/notes` through iCloud and `$NOTES`,
-  but not the notes repo step or the `notes-sync` agent
-  (`modules/darwin/home/headless.nix` turns both off):
-  from the 06:30 daemon, git's first read under `~/Documents` waited on macOS's
-  Documents-folder prompt and hung the switch for 13 hours (2026-11-11).
-  Activation that runs unattended must stay out of `~/Documents`,
-  `~/Desktop` and `~/Downloads`.
-- A launchd agent sleeps the display at login (`lock-at-login`),
-  which locks the screen:
-  until the display slept by itself.
-  ("immediately").
-  In Tailscale's policy file `lenis`
-  and Rex's node `lenis-rex` carry `tag:server`,
-
-sshd takes keys only on every Mac (`security.nix`);
-the key is the one in `flake.nix`, served from `/etc/ssh`.
-which is too slow for Screen Sharing:
-use `vnc://lenis.local` on the same network.
-seen 2026-11-10 with the firewall on and off).
-The application firewall lets sshd through:
-over the tailnet ssh reached both Macs with it on.
+Each Mac's charge limiter
+(BatFi on `fortis`, batt on `lenis`)
+and how the headless `lenis` runs
+and is reached are in `modules/darwin/AGENTS.md`:
+read it before operating `lenis` over SSH or Rex.
+Two rules hold everywhere: never run both charge limiters on one Mac,
+and activation that runs unattended stays out of `~/Documents`,
+`~/Desktop` and `~/Downloads`, where macOS's folder prompts hang it.
 
 The `justfile` is the agents' command surface for checks; it has no switch,
 rollback or lock-bump recipes.
-`check` builds the local tree and passes `-H` (see the hostname note above):
-
-```bash
-just check         # nh darwin build . (local tree; build closure without activating, with diff)
-just eval          # eval current host's system (catches eval errors without building)
-just eval-all      # eval all configured hosts (fortis + lenis + trfnix + trfwsl)
-just fmt           # nix fmt: format the tree in place (treefmt)
-just fmt-check     # CI's sandboxed formatting check: read-only, sees tracked files only
-just diff          # dix diff between previous and current system profile
-just snapshot NAME # take macOS defaults snapshot; snapshot-diff BEFORE AFTER compares two
-```
+`check` builds the local tree and passes `-H`
+(see the hostname note above); `just --list` lists the recipes.
+`just fmt` formats the whole tree, the user's uncommitted files included:
+run it before handing edits to another session or to `/land`,
+and expect it to touch more than your own files.
 
 **Validation:** There are no tests.
 Correctness = `just check` (build without activating) or `just eval` succeeding.
@@ -227,20 +136,6 @@ When adding new files referenced by the flake
 you must `git add` them before `just eval` or `just check` will work.
 
 ## Architecture
-
-### Flake structure
-
-`flake.nix` defines a single host registry
-(`hosts = { ... };`) plus a shared `mkHost` builder and `mkHM` helper.
-Inputs: nixpkgs (unstable), nix-darwin, home-manager, nix-homebrew
-(Homebrew itself, pinned),
-emacs-overlay, paneru, zen-browser, nixos-wsl, sops-nix, treefmt-nix, git-hooks,
-nix-index-database, rex, mattpocock-skills
-(pi skills).
-pi, noctalia and niri come from nixpkgs through home-manager and NixOS modules;
-Claude Code is configured by home-manager everywhere,
-but on macOS its binary comes from Anthropic's native installer
-(nixpkgs on Linux) — see `modules/shared/home/claude-code.nix`.
 
 ### Hosts are thin wiring
 
@@ -259,23 +154,6 @@ Keep host files concise, idiomatic, portable, and composable:
   environment and app/tooling behavior.
 - **Use `hostName`, `isDarwin`, and `isWSL` from `specialArgs`**
   for conditional behavior instead of duplicating host-specific modules.
-
-### Module organization
-
-```text
-modules/
-  shared/          # Cross-platform (maximized — put everything here first)
-    system/        # nix.nix, user.nix
-    home/          # packages, shell, git, editors, emacs, ghostty, zen, browser-policies, obsidian, notes, desktop, claude-code, pi, dprint, xdg-*, etc.
-  darwin/          # macOS-only
-    system/        # homebrew.nix, settings.nix (system.defaults), security.nix, paneru.nix, batt.nix, headless.nix, auto-rebuild.nix
-    home/          # zsh.nix, git.nix (1Password signing); per host in flake.nix: headless.nix
-  nixos/           # Linux-only
-    system/        # desktop.nix, hardening.nix, homelab/, auto-update.nix, remote-build-cache.nix, wsl-gpu.nix, tailscale, 1Password GUI, openssh; per host in flake.nix: rex.nix
-    home/          # desktop.nix (niri + noctalia theming)
-```
-
-`default.nix` files are aggregators — mostly import lists.
 
 ### Common edit locations
 
@@ -318,7 +196,9 @@ modules/
   the same `config/agents.md` (`omp.nix`); its memory settings (Mnemopi,
   auto-retain off) live in its own `~/.omp/agent/config.yml`
 - Claude Code plugins: `enabledPlugins` in `config/claude-settings.json`,
-  from Anthropic's built-in plugin directory (Obsidian); Claude Code only,
+  from Anthropic's built-in plugin directory
+  (Obsidian, kept for reading the archived vault and for defuddle,
+  which turns a web page into clean Markdown); Claude Code only,
   so omp and pi don't see them
 - MCP servers: `programs.mcp`
   (Claude Code picks them up via `enableMcpIntegration`);
@@ -408,7 +288,9 @@ modules/
 - **Don't switch the system yourself** — no `nh … switch`,
   `darwin-/nixos-rebuild switch` or `nr*` aliases;
   activating mutates the live system
-  (`.claude/hooks/block-rebuild.sh` enforces this for Claude Code)
+  (`.claude/hooks/block-rebuild.sh` enforces this for Claude Code).
+  Agents build (`just check`) and the user switches; sudo needs the user,
+  so don't probe it with `sudo -n`
 - **Commit only when asked** — until then leave the working tree dirty;
   the user shapes commits in magit.
   When asked, run `/land`: topic commits built from hunks on `main`
@@ -481,49 +363,10 @@ Two mechanisms, split by trust model:
 
 ### Rex
 
-On the Macs the Rex app, installed by hand,
-runs the server and bundles the `rex` CLI; nix installs neither.
-A Linux host that lists `modules/nixos/system/rex.nix` in `flake.nix` (`trfwsl`)
-runs a personal server from Rex's own flake (input `rex`, the preview channel
-the app follows): a systemd user service of the login user
-(`journalctl --user -u rex`), kept across logouts by lingering, with a tailnet
-node of its own, `<host>-rex`, as the app has on each Mac.
-
-- Personal mode is what upstream recommends for a single-user machine
-  ([server modes](https://www.superlogical.com/rex/docs/linux/server-modes)).
-  The flake's NixOS module runs the other two,
-  a shared server as a `rex` account and a root login server.
-- The node is enrolled by hand, once per host:
-  after the first switch `rex server status` prints a sign-in link,
-  and the server keeps the login in its state directory.
-  An untagged node admits only the account that enrolled it.
-  A tagged one has no owner and answers every caller 403
-  until the server runs with `tailscale.allowTailnetMembers`
-  (the Macs' app: Settings > Server > Tailscale),
-  which admits whoever the tailnet policy lets reach the node.
-  `lenis-rex` and `trfwsl-rex` carry `tag:server`:
-  the app's setting covers the first, `rex.nix` the second.
-  The server's log names the cause ("owner-only access admits nobody").
-- Clients add the host themselves:
-  `rex hosts add <host> https://<host>-rex.<tailnet>.ts.net` for the CLI,
-  and Add Remote Host… in the app, which doesn't read the CLI's list.
-- A switch never restarts the server, which would end every session:
-  after a lock bump moves Rex, `systemctl --user restart rex` picks it up.
-- The module's home-manager half is imported on every host (`mkHM`).
-  Its lingering warning prints at every eval of a host that runs the server;
-  `users.users.<user>.linger` in `rex.nix` already answers it.
-
-### Config files
-
-`config/` holds files that modules deploy or import as-is: the Emacs config,
-Helix themes (`lib.importTOML`), editorconfig, clang-format, clang-tidy,
-clangd.yaml (deployed to `~/Library/Preferences/clangd/` on macOS,
-since clangd ignores XDG there), karabiner.json,
-the Zen userChrome/userContent CSS, the dprint plugin selector, the wallpaper.
-`config/agents.md` is the global agent instructions file deployed to the agents'
-home paths; `config/claude-settings.json` is Claude Code's settings,
-`config/claude-statusline.sh` its status line, and `config/skills/` the skills
-every project gets.
+The Macs run the Rex app, installed by hand, which bundles the `rex` CLI;
+a Linux host that lists `modules/nixos/system/rex.nix` in `flake.nix` runs a
+server from Rex's flake.
+Enrolment, tags, clients and restarts: `modules/nixos/system/AGENTS.md`.
 
 ## Theming
 
@@ -542,11 +385,6 @@ every project gets.
   so no CJK fallback fonts or fontsets.
   Fontconfig defaults in `modules/shared/home/fonts.nix`
 - **Emacs:** Noctalia-generated theme on Linux, Flexoki fallback on macOS
-
-## Custom packages
-
-- **`pkgs/sgram-tui/`** — the only custom package
-  (pinned to upstream's latest tag; not in nixpkgs).
 
 ## Bootstrap
 
@@ -591,15 +429,6 @@ trfwsl's last declaration is `git show 76e9d16:hosts/trfwsl/default.nix`. trfwsl
 runs without the NixOS firewall: NixOS-WSL masks `firewall.service`, and
 Windows' firewall fronts the WSL NAT.
 
-**Done:** nixos-wsl input, host config, WSL module, homelab service modules,
-media path config (NTFS mounts), Tailscale
-(on eduroam it falls back to DERP relays over 443, which works),
-Mullvad VPN with nftables split-tunnel, Cloudflare tunnel, sops-nix secrets,
-the Windows `Start-NixOS-WSL` scheduled task
-(boot trigger, runs whether or not anyone is logged on),
-and an out-of-band path to trfwsl through the Windows host
-(details in the user's private notes).
-
 Open items: TODO.md § Homelab.
 
 **Constraints:** WSL starts only through the Windows scheduled task,
@@ -637,74 +466,9 @@ PRs + main CI: the same check → darwin (no automerge)
 daily CI:      fail if flake.lock hasn't changed on main for 10 days (watchdog)
 ```
 
-**Key files:**
-
-- `.github/workflows/update-flake-lock.yml` — the bump PR
-  (DeterminateSystems' action),
-  opened as the `tomrfitz-lock-bump` GitHub App
-  (variable `LOCK_BUMP_CLIENT_ID`, secret `LOCK_BUMP_PRIVATE_KEY`;
-  contents and pull requests read/write, installed on this repo only).
-  A PR opened with `GITHUB_TOKEN` would hold its runs
-  until someone with write access clicked "Approve and run"
-  (GitHub's rule for github-actions[bot] since 2026-06;
-  the repo's first-time-contributor setting covers only forks)
-- `.github/workflows/check.yml` + `scripts/build-uncached.sh` — the checks,
-  the Cachix build (secret `CACHIX`, the cache's auth token;
-  a cold run takes ~20 min) and the bump PR's merge.
-  Only allowlisted, free derivations get built:
-  unfree vendor repackages must stay out of a public cache,
-  and caching a download saves the Mac nothing.
-  A merge made with `GITHUB_TOKEN` starts no push run on main,
-  which the PR's run already covered
-- `scripts/auto-update.sh` — trfwsl's pipeline
-  (phases 0–4; it no longer bumps or pushes,
-  so its deploy key needs only read access)
-- `modules/nixos/system/auto-update.nix` — systemd services/timers + msmtp
-- `modules/darwin/system/auto-rebuild.nix` — root launchd daemon on each Mac
-  (unattended; user sudo is Touch ID-only).
-  Log: `/var/log/auto-rebuild.log`.
-  It fires at 06:30 Mac-local time,
-  or on the next wake if the Mac slept through it
-  (a run lost to a shutdown is not retried;
-  a run on an unchanged `main` makes no new generation).
-  Its plist runs `/etc/auto-rebuild`, never a store path:
-  activation unloads a daemon whose plist changed,
-  which kills the switch running that activation,
-  and the daemon is gone until an interactive switch
-  (lenis, 2026-11-13, when a bump moved nh).
-  After editing the daemon's `serviceConfig`, switch each Mac interactively.
-  It has no Full Disk Access,
-  so only interactive switches write the sandboxed apps' preferences
-  (Safari, Mail; `settings.nix`), and the daemon logs a warning instead
-
-**Manual trigger:** `sudo systemctl start auto-update` on trfwsl
-
-**Check status:** `systemctl status auto-update.timer` /
-`journalctl -u auto-update`;
-`journalctl -u auto-update -o short-iso | grep '==>'` shows how far each run
-got.
-On the Mac, each run in `/var/log/auto-rebuild.log` starts with a dated `==>`
-line, the log has ANSI codes (`sed 's/\x1b\[[0-9;]*m//g'`), and
-`launchctl print system/org.nixos.auto-rebuild` counts runs since boot only
-("Could not find service" means it is unloaded: see the plist note above).
-
-**Diagnose a build failure from the Mac:**
-`nix eval --raw --no-write-lock-file --override-input nixpkgs github:NixOS/nixpkgs/<rev> .#nixosConfigurations.trfwsl.config.system.build.toplevel.drvPath`,
-then `nix-store -q --requisites <drv> | rg <name>`;
-`nix path-info --store <cache-url> <outpath>` tells whether a cache has it.
-
-**Failure notification:** email to `tomrfitz@gmail.com` via msmtp/Gmail relay
-(sops secret `mail/app-pass`).
-It needs trfwsl's network, which most failed runs lacked.
-The lock itself is watched from GitHub's side:
-`.github/workflows/auto-update-watchdog.yml` fails,
-and GitHub mails whoever last edited its cron line,
-once `flake.lock` has gone 10 days without changing on main
-(the bump workflow failing, or its PRs left unmerged);
-the SessionStart hook reports the same gap.
-While the pipeline is off on purpose,
-`gh workflow disable auto-update-watchdog.yml`
-(re-enabling routes its mail to whoever re-enables it).
+Key files, status checks
+and diagnosing a failed run: the `auto-update` skill
+(`.claude/skills/auto-update/SKILL.md`).
 
 ### Naming convention
 
