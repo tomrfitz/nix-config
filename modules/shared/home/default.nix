@@ -115,6 +115,8 @@
     enableDefaultConfig = false;
     settings = {
       "*".AddKeysToAgent = "yes";
+      # `ssh -v` to github.com reuses this socket and logs no key exchange;
+      # `-o ControlPath=none` forces a fresh handshake.
       "github.com" = {
         ControlMaster = "auto";
         ControlPath = "~/.ssh/sockets/%r@%h-%p";
