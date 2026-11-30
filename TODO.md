@@ -2,9 +2,8 @@
 
 ## lenis headless, driven from fortis (2026-11-10)
 
-its own key for GitHub and commit signing
-(not a forwarded 1Password agent; the why is in AGENTS.md § Headless Macs),
-batt holding the charge at 40%.
+Decided: lid open with the display asleep,
+its own key for GitHub and commit signing, batt holding the charge at 40%.
 Why: while lenis's screen is locked, 1Password's agent refuses to sign
 (no commit, no fetch over the SSH remote)
 and Touch ID sudo hangs (`nrs` run from fortis sat at `sudo` until someone
@@ -13,16 +12,13 @@ unlocked lenis).
 - [ ] lenis's own key is registered at GitHub for signing and authentication
       (2026-11-10; `ssh -T git@github.com` answers from lenis).
       Still to see: a commit pushed from lenis showing Verified.
-      the narrower setup is signing only,
-      with pushes over HTTPS on a fine-grained token limited to chosen repos.
-      Screen Sharing on.
+- [ ] By hand on lenis, done 2026-11-10: Screen Sharing on.
       Not checkable without an admin prompt:
       Optimized Battery Charging off and Rex as a login item
       (the power-pull test shows the second).
 - [ ] `headless.nix` so far: never sleep, restart after a freeze,
       passwordless kickstart of the rebuild and batt daemons;
       sshd is key-only on every Mac.
-      After each switch, check
 - [ ] Written 2026-11-10, not yet switched: sudo without Touch ID on lenis.
       After the switch, check that `sudo -v` from a Rex shell asks
       for the password.
@@ -31,8 +27,8 @@ unlocked lenis).
       lenis slept on battery and stayed asleep once power returned.
       After lenis switches, `pmset -g custom` should show `sleep 0` under
       Battery Power.
-- [ ] Screen Sharing over the tailnet is slow:
-      (`tailscale ping` never goes direct).
+- [ ] Screen Sharing over the tailnet is slow: the Macs never go direct.
+      `vnc://lenis.local` works on the same LAN; away from it,
       a direct path needs something else (a peer relay, or RustDesk's own).
 - [ ] Pull the power and confirm lenis boots,
       logs in and answers over Tailscale and Rex.
@@ -90,7 +86,7 @@ unlocked lenis).
       `/Library/Application Support/FAHClient`,
       `/etc/mullvad-vpn` and everything under `~/Library`
       (Signal, Element, WeChat, Zen, Google Drive's cache, Steam).
-      Delete what isn't moved once fortis has what it needs;
+      Delete what isn't moved once fortis has what it needs.
 - [ ] Open: one cask that fails to download stops the activation script
       before home-manager's step, on any Mac.
       Decide whether a switch should survive that.
@@ -652,8 +648,7 @@ the standalone home-manager CLI dropped; niri went home-manager native.
       (it only sets `vmIdleTimeout=-1`; optional while Tailscale covers access)
 - [x] Windows scheduled task to auto-start WSL: `Start-NixOS-WSL`
       (boot trigger, highest privileges)
-- [x] Tailscale on eduroam: no direct path, falls back to DERP over 443
-      (checked 2026-09-27)
+- [x] Tailscale reaches trfwsl over relays (checked 2026-09-27)
 - [x] Out-of-band path to trfwsl through the Windows host (2026-10-01)
 
 ### Homelab apps

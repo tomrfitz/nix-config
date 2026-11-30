@@ -12,11 +12,11 @@
     /usr/bin/pmset -a sleep 0
   '';
 
-  # Only what is used without a screen, in place of homebrew.nix's list: the
-  # of it reaches. An app comes back by being named here. Brew removes only
-  # casks it installed, and with cleanup "uninstall" (never "zap" here) it
-  # leaves their data: apps installed by hand, such as Rex, and App Store
-  # apps stay, the second no longer managed.
+  # Only what is used without a screen, in place of homebrew.nix's list. An
+  # app comes back by being named here. Brew removes only casks it installed,
+  # and with cleanup "uninstall" (never "zap" here) it leaves their data: apps
+  # installed by hand, such as Rex, and App Store apps stay, the second no
+  # longer managed.
   homebrew.casks = lib.mkForce [
     "1password"
     "chatgpt" # also the Codex app; the Codex CLI is nix's (programs.codex)

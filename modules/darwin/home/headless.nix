@@ -11,8 +11,8 @@ let
   key = "${config.home.homeDirectory}/.ssh/id_ed25519_${hostName}";
 in
 {
-  # Made here so the private half never leaves this Mac, and without a
-  # public half is registered at GitHub.
+  # Made here so the private half never leaves this Mac. It opens nothing
+  # until its public half is registered at GitHub.
   home.activation.headlessKey = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     if [ ! -e ${key} ]; then
       run /usr/bin/ssh-keygen -q -t ed25519 -N "" -C ${hostName} -f ${key}
@@ -40,6 +40,7 @@ in
   # No GUI editor here: a terminal frame on the Emacs daemon.
   home.sessionVariables.EDITOR = lib.mkForce "emacsclient -t";
 
+  # Lock the screen at login.
   launchd.agents.lock-at-login = {
     enable = true;
     config = {

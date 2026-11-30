@@ -108,6 +108,7 @@ in
       "macs-fan-control"
       "macusb" # bootable USBs: Windows (splits install.wim), Linux, macOS
       "mullvad-vpn"
+      # resolves cdn.mullvad.net where the local resolvers time out (a cask
       # that fails to download stops activation); see TODO.md
       "tailscale-app"
       "netnewswire"
