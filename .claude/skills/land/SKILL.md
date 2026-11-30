@@ -23,6 +23,9 @@ Amending unpushed commits is fine.
 - Propose the commit list
   (subjects in the repo's `area: summary` style, files and hunks for each)
   and wait for the user's OK.
+  A request that already settles it
+  ("commit everything", "/land and push", or a tree with one topic)
+  is that OK: state the list in a line and go on.
 
 ## 2. Stage one commit
 
@@ -44,13 +47,18 @@ The working tree still holds later commits' changes, so gate the index,
 not the worktree:
 
 ```bash
+(
+set -euo pipefail
 gate=$(realpath "$(mktemp -d)")
 git checkout-index -a --prefix="$gate/"
 for h in fortis lenis; do nix eval --raw "path:$gate#darwinConfigurations.$h.system" >/dev/null; done
 for h in trfnix trfwsl; do nix eval --raw "path:$gate#nixosConfigurations.$h.config.system.build.toplevel" >/dev/null; done
 nix build --no-link "path:$gate#checks.aarch64-darwin.formatting"
+) && echo "gate: pass"
 ```
 
+Only `gate: pass` means it passed.
+Don't pipe the gate through `head` or `tail`, which hides the exit code.
 Fix and restage until it passes.
 
 ## 4. Commit, then repeat
