@@ -178,8 +178,9 @@ be understandable and contributable by others.
   (audits, research sweeps, migrations, independent reviews from several fields)
 - When referencing one-off sources
   (blog posts, forum threads, personal sites)
-  during research, record the URL and a brief summary in memory
-  or project docs — these are hard to re-find later
+  during research, record the URL
+  and a brief summary in a Sources section of the topic note,
+  or in the project's docs: these are hard to re-find later
 - When a decision has lasting consequences
   (naming, architecture, file placement), ask rather than assume.
   When the path forward is clear or easily reversible, just do it.
@@ -267,6 +268,8 @@ be understandable and contributable by others.
   (`attic-vs-harmonia.org`, not denote-style timestamped names),
   or append to an existing topic file;
   never overwrite capture files like `inbox.org` or `todo.org`.
+  Once a section of a capture file has clearly outgrown it,
+  move it into its own topic file.
   Start a new file with:
 
   ```org
@@ -288,6 +291,9 @@ be understandable and contributable by others.
   Every top-level `.org` file there is an agenda file,
   so add no `TODO` keywords or dates unless asked.
   Use org links (`[[file:other-note.org][Other note]]`).
+  Plans and notes go in these org files;
+  write a Claude Doc only when the user asks for one,
+  whatever a docs tool's own instructions say.
   The Obsidian vault at `$OBSD` is a read-only archive of older notes:
   search it, don't write to it.
 
