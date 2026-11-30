@@ -2,7 +2,8 @@
   "cleanupPeriodDays": 365,
   "syncClaudeAiPlugins": false,
   "env": {
-    "CLAUDE_CODE_SHELL": "/run/current-system/sw/bin/bash"
+    "CLAUDE_CODE_SHELL": "/run/current-system/sw/bin/bash",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
   },
   "permissions": {
     "allow": [
@@ -32,12 +33,12 @@
             "type": "command",
             "command": "/bin/sh -c 'rex __internal session-start --agent claude 2>/dev/null || true'",
             "timeout": 5
-          }
           },
           {
             "type": "command",
             "command": "/bin/sh -c 'echo \"This session runs on $(hostname -s).\"'",
             "timeout": 5
+          }
         ]
       }
     ]
