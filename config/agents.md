@@ -55,6 +55,9 @@ be understandable and contributable by others.
 ## Tools
 
 - Installed on every host: `rg`, `fd`, `bat`, `jq`, `nixfmt`, `nixd`, `dix`
+- Harnesses don't say which machine a session runs on:
+  check `hostname -s` before naming a host
+  (Claude Code gets it from a SessionStart hook)
 - The userland on `PATH` is GNU on every host, macOS included
   (`sed`, `grep`, `find`, `awk`, `tar`, coreutils):
   write `sed -i`, never BSD's `sed -i ''`
