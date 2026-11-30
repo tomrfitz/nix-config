@@ -548,9 +548,7 @@ the standalone home-manager CLI dropped; niri went home-manager native.
   (activitywatch is native arm64 since stable 0.14).
 - **When convenient** → `atuin login`
   (doctor flags a legacy Hub token);
-  open asks: karabiner-elements
-  (check `~/.config/karabiner` for live remaps),
-  folding-at-home, google-drive, Userscripts MAS,
+  open asks: folding-at-home, google-drive, Userscripts MAS,
   `nix-topology` + `defaults2nix` inputs (ever used?), IINA↔VLC
   (IINA is the real player, unmanaged),
   Steam-Link/minecraft, the bare `programs.kitty.enable` beside a themed
