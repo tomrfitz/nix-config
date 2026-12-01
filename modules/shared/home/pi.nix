@@ -6,7 +6,7 @@
 # 1Password (anthropic-api-key.nix); `claude-bridge/*` (pi-claude-bridge) runs Claude Code
 # through the Agent SDK on the Max login and draws plan limits instead.
 #
-# Three integration paths, owning separate lanes:
+# Two integration paths, owning separate lanes:
 #   - **npm community packages**: declared in settings.json `packages` (below). pi installs
 #     any missing one at startup into ~/.pi/agent/npm/ and resolves it through its bundled
 #     npm; `pi update --extensions` moves them to their latest releases. Lifecycle is pi's.
@@ -16,10 +16,6 @@
 #     pi-resources/ take effect on the next pi restart with no rebuild needed; reverts are
 #     `git checkout`. A rebuild is only required when the wiring itself changes (e.g. adding
 #     a new top-level skill folder). Lifecycle is nix's.
-#   - **Third-party skills** (mattpocock/skills): consumed via the `mattpocock-skills` flake
-#     input — only the skills upstream promotes in its plugin manifest, each symlinked into
-#     ~/.pi/agent/skills/mattpocock/<name>/ (its draft and deprecated dirs stay out, as the
-#     upstream ADR intends). Updates land with the lock bump.
 #
 # settings.json and auth.json stay writable: pi writes runtime state into both (logins,
 # the model you pick, `pi install`), and a read-only settings.json breaks `pi install` and
@@ -31,7 +27,6 @@
   config,
   lib,
   pkgs,
-  mattpocock-skills,
   ...
 }:
 let
@@ -103,18 +98,6 @@ let
   # the `nix-config` segment here (or factor it out into a shared binding / env var).
   piRes = "${config.home.homeDirectory}/nix-config/pi-resources";
   link = path: config.lib.file.mkOutOfStoreSymlink "${piRes}/${path}";
-
-  # Upstream's promoted skills, read from its plugin manifest so renames track.
-  # One link farm, so ~/.pi/agent/skills/mattpocock stays a single symlink that
-  # home-manager can swap (a directory of links there would collide with the
-  # previous generation's link into the store).
-  promoted = (lib.importJSON "${mattpocock-skills}/.claude-plugin/plugin.json").skills;
-  promotedSkills = pkgs.linkFarm "mattpocock-skills" (
-    map (p: {
-      name = baseNameOf p;
-      path = "${mattpocock-skills}/${lib.removePrefix "./" p}";
-    }) promoted
-  );
 in
 {
   programs.pi-coding-agent = {
@@ -130,7 +113,6 @@ in
 
   home.file = {
     ".pi/agent/skills/org-notes".source = link "skills/org-notes";
-    ".pi/agent/skills/mattpocock".source = promotedSkills;
     ".pi/agent/prompts/simplify.md".source = link "prompts/simplify.md";
     # Read-only is fine: the bridge writes this file only to dismiss its startup
     # notice, which never shows while both keys are set.

@@ -39,16 +39,3 @@ pi would load them as standalone skills.
 - `prompts/simplify.md` — `/simplify` slash command.
   Three-angle review of the current diff
   (reuse, quality, efficiency) by one `reviewer` subagent.
-
-## Third-party skills (not vendored)
-
-`mattpocock/skills` is consumed via the `mattpocock-skills` flake input declared
-in `flake.nix`, **not** vendored into this repo.
-`modules/shared/home/pi.nix` symlinks only the skills upstream promotes in its
-plugin manifest (`.claude-plugin/plugin.json`) to
-`~/.pi/agent/skills/mattpocock/<name>/`; its draft, deprecated and misc
-directories stay out, as upstream intends, and renames track automatically.
-
-Updates land via `nix flake update`; `flake.lock` pins the commit.
-License (MIT) is upstream at
-<https://github.com/mattpocock/skills/blob/main/LICENSE>.

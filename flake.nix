@@ -56,13 +56,6 @@
       url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # Mattpocock's curated skill collection — consumed by pi via
-    # modules/shared/home/pi.nix, which links only the skills its plugin
-    # manifest promotes. Locked via flake.lock; the lock bump moves it.
-    mattpocock-skills = {
-      url = "github:mattpocock/skills";
-      flake = false;
-    };
   };
 
   outputs =
@@ -81,7 +74,6 @@
       nix-index-database,
       emacs-overlay,
       rex,
-      mattpocock-skills,
     }:
     let
       inherit (nixpkgs) lib;
@@ -147,7 +139,6 @@
               fullName
               email
               sshPublicKey
-              mattpocock-skills
               ;
             hostName = name;
             inherit isWSL;

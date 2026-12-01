@@ -414,7 +414,7 @@ Verdicts:
 | llm-agents | dropped 2026-09-03 | nixpkgs unstable carries claude-code and pi-coding-agent at parity (0–2 day lag) and home-manager has `programs.claude-code` and `programs.pi-coding-agent`; our follows + overlay wiring is the README's no-cache case (local builds). Action: remove the input; `programs.pi-coding-agent` (darwin; context = agents.md; extraPackages nodejs) and `programs.claude-code` (settings from claude-settings.json, context = agents.md) replace pi.nix's package and default.nix's home.file wiring. Caveats: llm-agents' `DISABLE_NON_ESSENTIAL_MODEL_CALLS=1` default disappears (set under `env` if wanted); pi on the Linux hosts is a decision (packages.nix installs it everywhere, pi.nix is darwin-gated). |
 | noctalia | dropped 2026-09-03 | Upstream: "the package is on nixpkgs unstable"; the input only tracks HEAD. home-manager master has `programs.noctalia`, option-for-option identical, with cached `pkgs.noctalia` (no more Qt build on trfnix). Action: remove the input and the homeModules import; `widget.workspaces.label_source = "id"` replaces the deprecated `display`; add `shell.launch_apps_as_systemd_services = true`. Caveats: nixpkgs trails by ≤ 1 beta; the power-profile widget is dead while ppd is forced off for tlp; the first trfnix rebuild is the real test. |
 | niri-flake | dropped 2026-09-03 | sodiboo's flake is frozen since 2026-01 (pins niri 25.08); nixpkgs has niri 26.04 and a `programs.niri` module; home-manager has `wayland.windowManager.niri` (untyped KDL). Took (b), home-manager native: the settings block is now a generic KDL attrset, the input, its NixOS module, and niri.cachix.org are gone, and the KDE polkit agent the flake used to run is our own `polkit-agent` user unit. Option (a), the epireyn fork with the typed DSL, was not taken. |
-| mattpocock-skills | done 2026-09-03 | Upstream ships only its promoted set (`.claude-plugin/plugin.json`); we symlink the whole tree (34 skills vs 17 promoted, drafts included). Action: link only the promoted skills; note the `obsidian-vault` name collision with pi-resources at the old rev. |
+| mattpocock-skills | dropped 2026-12-01 | Never used; pi was its only consumer. |
 | defaults2nix | done 2026-09-03 | Upstream documents `nix run github:joshryandavis/defaults2nix`; used once (2026-02). Action: drop the input; the snapshot script calls `nix run`. |
 | disko | dropped 2026-09-03 | trfnix's disko.nix is a placeholder (`enableConfig = false`), the justfile runs bare master, upstream docs say `/latest`. Drop and re-add from disko-templates when trflab's layout is real, or keep as pre-wiring. |
 | nix-topology | dropped 2026-09-03 | Two hand-written nodes, zero links, never rendered. Drop and re-add when trflab exists. |
@@ -497,8 +497,8 @@ the standalone home-manager CLI dropped; niri went home-manager native.
   `claude-bridge/*` models still draw plan limits. omp is on trial on the Mac
   since 2026-09-23 (`omp.nix`, ~1.1 GiB).
   Research: `~/Documents/notes/agent-harnesses.org`.
-  Retiring them all means pi.nix, omp.nix, `pi-resources/`,
-  the mattpocock-skills input, pilish in Emacs, Zed's copilot agent server
+  Retiring them all means pi.nix, omp.nix, `pi-resources/`, pilish in Emacs,
+  Zed's copilot agent server
   (plus github-copilot-cli and amp-acp, added in Zed's UI and never declared;
   Zed's own agent defaults also point at zed.dev/copilot/google models), `~/.pi`
   (516 MB), `~/.omp`, and amp's unmanaged `~/.amp` and `~/.local/bin/amp`.
@@ -984,8 +984,8 @@ Several menubar utilities share a 2026-08-16 login-item mass-relaunch timestamp
 Keep-core (data-supported): Zen
 (+zen.nix, browser-policies)
 · Helium · base OS browser · Ghostty · 1Password (cask+CLI+SSH+signing) · Zed ·
-Emacs (OMSCS driver) · agent stack (claude, pi, kagi/dprint/xdg modules,
-mattpocock-skills, gh) · paneru + darwin system base · shell core
+Emacs (OMSCS driver) · agent stack (claude, pi, kagi/dprint/xdg modules, gh) ·
+paneru + darwin system base · shell core
 (zsh/starship/atuin/zoxide/eza/fzf/direnv/nix-index) · git/jj/delta/mergiraf ·
 rg/fd/bat/jq · nh/just/nixd/nixfmt/shellcheck/shfmt/markdownlint-cli2 · tmux ·
 btop/fastfetch · fonts.nix + Atkinson · Obsidian + Tot/One Thing/Velja (827
