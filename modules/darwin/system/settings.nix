@@ -253,6 +253,38 @@ in
       "com.apple.spaces" = {
         "spans-displays" = false; # Independent spaces per display
       };
+      # LookAway (cask, not sandboxed): the schedule tuned on lenis.
+      # Times in seconds except breakTime and longBreakTime.
+      "com.mysticalbits.lookaway" = {
+        analyticsEnabled = false;
+        showWhatsNewOnLaunch = false;
+        allowEarlyEnding = true;
+        breakDisciplineLevel = 2;
+        breakReminderDesign = 1;
+        breakTime = 20;
+        longBreakTime = 120;
+        focusSchedulingEnabled = false;
+        focusTime = 2700;
+        officeHoursScheduleType = 1;
+        reminderThresholdDuration = 30;
+        waitForTypingToFinish = false;
+        splitDesktopDuringBreak = false;
+        blinkReminderFrequency = 900;
+        blinkReminderPosition = "top";
+        blinkReminderSize = 0.65;
+        postureReminderEnabled = true;
+        postureReminderFrequency = 1800;
+        postureReminderPosition = "bottom";
+        wellnessRemindersShowDuringPause = true;
+        timeSinceBreakEnabled = true;
+        timeSinceBreakDuringPauseEnabled = true;
+        notificationPositionOption = 2;
+        menuBarDisplayOption = 0;
+        menuBarTimerDisplayOption = 0;
+        scoreMenuItemColored = true;
+        scoreMenuItemDisplayOption = 2;
+        volumeCommon = 0.5;
+      };
     };
   };
 
