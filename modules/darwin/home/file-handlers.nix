@@ -1,6 +1,7 @@
 {
   pkgs,
   lib,
+  config,
   ...
 }:
 let
@@ -10,8 +11,11 @@ let
   # table on every switch, which also takes back types an app claims when it
   # updates (Ghostty, kitty, Zed). To hand files to another app, change the
   # bundle id. Left out on purpose: html/htm (Velja) and bib (Zotero).
-  emacs = "org.gnu.Emacs";
-  handlers = lib.genAttrs [
+  # Everything goes to rex-open.nix's helper: text and code open in a Rex split
+  # when the click came from Rex, GUI-only types (pdf-tools does not work in a
+  # tty) always in a daemon frame. org.gnu.Emacs itself can't take them:
+  # LaunchServices sends the event to the frameless daemon, which drops it.
+  terminalTypes = [
     # Prose and notes
     "md"
     "markdown"
@@ -63,9 +67,10 @@ let
     "m"
     "diff"
     "patch"
-    # Documents (pdf-tools in init.el)
-    "pdf"
-  ] (_: emacs);
+  ];
+  # Documents (pdf-tools in init.el)
+  guiTypes = [ "pdf" ];
+  handlers = lib.genAttrs (terminalTypes ++ guiTypes) (_: config.rexOpen.bundleId);
 
   duti = lib.getExe pkgs.duti;
   # duti's settings-file format: one `bundle-id .ext role` line per type.
@@ -74,6 +79,9 @@ let
   );
 in
 {
+  rexOpen.extensions = terminalTypes;
+  rexOpen.guiExtensions = guiTypes;
+
   # Sets only the types whose handler differs, and logs each change. Not
   # `duti <file>`, which ignores failures. A failure warns rather than failing
   # the switch: an app may not be registered yet on a first activation.
