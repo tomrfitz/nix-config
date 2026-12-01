@@ -7,6 +7,7 @@
   imports = [
     ./zsh.nix
     ./git.nix
+    ./file-handlers.nix
   ];
 
   # ── Copy .app bundles so Spotlight can index them ────────────────────
