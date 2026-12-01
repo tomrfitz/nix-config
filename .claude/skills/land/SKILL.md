@@ -85,5 +85,24 @@ Fix and restage until it passes.
 ## 5. Push only if asked
 
 Push when the user asked for it: `git push`.
-Then watch CI with `gh run list --branch main --limit 3`.
+Then watch the pushed tip's Check run with this script, not a hand-written loop
+(a background Bash call, which notifies when it exits):
+
+```bash
+sha=$(git rev-parse HEAD)
+for _ in $(seq 24); do
+  id=$(gh run list --commit "$sha" --workflow Check --json databaseId -q '.[0].databaseId')
+  [ -n "$id" ] && break
+  sleep 5
+done
+[ -n "$id" ] || { echo "no Check run for $sha"; exit 1; }
+gh run watch "$id" --exit-status --compact --interval 15 >/dev/null
+echo "Check $id: exit $?"
+```
+
+`gh run list --commit` matches only a full SHA:
+a short one returns an empty list and exit 0,
+so a loop waiting on it never ends.
+The script fails loudly when no run appears,
+and `gh run watch --exit-status` turns the run's result into the exit code.
 Report the commits (short SHA and subject) and CI status.

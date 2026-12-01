@@ -77,6 +77,10 @@ be understandable and contributable by others.
 - Don't guess at command output —
   never truncate with `head`/`tail` before reading the result.
   Check the exit code and full output before deciding what's relevant.
+- A wait loop must fail loudly when its query matches nothing:
+  an empty result looks the same as "still pending".
+  Bound the wait and exit non-zero on no match
+  (e.g. `gh run list --commit` silently matches nothing for a short SHA)
 - Don't dump large output directly into context.
   Use targeted tools (grep, read with offset/limit) to extract the relevant
   section.
