@@ -27,6 +27,11 @@ let
       SearchProviderShortName = "Google";
       ShowSidebarInNewWindows = false;
     };
+    "com.apple.iCal" = {
+      "Show Week Numbers" = true;
+      "TimeZone support enabled" = true;
+      "Show heat map in Year View" = false;
+    };
     "com.apple.mail" = {
       AutoSelectFont = false; # Don't match reply font to original message
       NSFont = "Sarasa-UI-SC-Regular";
@@ -137,7 +142,8 @@ in
     # ── Finder ───────────────────────────────────────────────────────────
     finder = {
       _FXShowPosixPathInTitle = true;
-      FXPreferredViewStyle = "clmv";
+      AppleShowAllFiles = true;
+      FXPreferredViewStyle = "Nlsv"; # List view
       FXRemoveOldTrashItems = true;
       ShowExternalHardDrivesOnDesktop = false;
       ShowHardDrivesOnDesktop = false;
@@ -207,6 +213,10 @@ in
         # Left unmanaged, it stayed Atkinson after the 2026-10 Sarasa switch.
         NSFont = "Sarasa-UI-SC-Regular";
         NSFixedPitchFont = "Sarasa-Fixed-SC-Regular";
+        # Tighter menu bar items (TinkerTool's setting, carried over from lenis);
+        # apps pick it up when relaunched.
+        NSStatusItemSpacing = 5;
+        NSStatusItemSelectionPadding = 3;
         AppleLanguages = [
           "en-US"
           "it-US"
@@ -237,6 +247,8 @@ in
       };
       "com.apple.finder" = {
         ShowSidebar = true;
+        FXPreferredGroupBy = "None"; # Sorted by name; group by kind per window
+        FXPreferredSearchViewStyle = "Nlsv"; # Search results as a list
       };
       "com.apple.spaces" = {
         "spans-displays" = false; # Independent spaces per display
