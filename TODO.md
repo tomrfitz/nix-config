@@ -642,6 +642,20 @@ the standalone home-manager CLI dropped; niri went home-manager native.
       (root folders remapped from `K:\data\media` paths);
       the Windows apps stay authoritative until cutover.
       Watch drvfs (9P) scan speed and inotify for Windows-side writes.
+- [ ] A Linux CI job that builds trfwsl's free, uncached derivations
+      (`emacs-`, ghostel, `sgram-tui`, `package-build-`)
+      with `scripts/build-uncached.sh` and an x86_64 allowlist,
+      and pushes them to tomrfitz.cachix.org,
+      as the darwin job does for fortis. ollama-cuda
+      and the CUDA libraries are unfree and stay out of the public cache;
+      trfwsl keeps building those itself
+      (since 2026-12-01 with `max-jobs = 4`, `cores = 4`).
+- [ ] The `auto-update` skill's status check:
+      mention the unit's 90 min `TimeoutStartSec`
+      and `journalctl -k | grep -i oom`.
+      The `==>` grep hid the 2026-12-01 failure:
+      16 parallel jobs OOM-killed CUDA's `cicc` building ollama-cuda,
+      and the unit timed out mid-build.
 - [ ] `.wslconfig` for mirrored networking
       (it only sets `vmIdleTimeout=-1`; optional while Tailscale covers access)
 - [x] Windows scheduled task to auto-start WSL: `Start-NixOS-WSL`

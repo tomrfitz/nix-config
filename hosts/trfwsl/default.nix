@@ -26,6 +26,12 @@
 
   services.ollama.enable = true;
 
+  # 16 jobs OOM-killed CUDA's cicc building ollama-cuda (auto-update, 2026-12-01).
+  nix.settings = {
+    max-jobs = 4;
+    cores = 4;
+  };
+
   # No homelab until trflab: Mullvad's split tunneling can't run on WSL's
   # 6.18 kernel. Last declaration: `git show 76e9d16:hosts/trfwsl/default.nix`.
 }
