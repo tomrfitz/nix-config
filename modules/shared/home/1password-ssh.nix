@@ -4,6 +4,7 @@
   lib,
   isDarwin,
   isWSL,
+  sshPublicKey,
   ...
 }:
 let
@@ -31,6 +32,14 @@ in
   # this preserves forwarded agents from SSH sessions while defaulting to
   # 1Password locally (via zsh envExtra).
   programs.ssh.settings."*".IdentityAgent = lib.mkIf (isDarwin || isWSL) identityAgent;
+
+  # The agent also holds the NixDeploy deploy key and may offer it first;
+  # GitHub then signs in as that key, which reaches only nix-config.
+  # A headless Mac's own key (headless.nix) overrides this.
+  programs.ssh.settings."github.com" = lib.mkIf (isDarwin || isWSL) {
+    IdentityFile = lib.mkDefault "${pkgs.writeText "id_ed25519.pub" sshPublicKey}";
+    IdentitiesOnly = lib.mkDefault true;
+  };
 
   # ── WSL bridge ─────────────────────────────────────────────────────────
   # Bridge the 1Password Windows SSH agent to a Unix socket via
