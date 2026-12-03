@@ -118,15 +118,15 @@ Its WSL guest, trfwsl, is NixOS-WSL and counts as a nix host.
 - Tell it apart with `hostname`
   (plain: `hostname -s` fails in Git Bash),
   or `$env:OS` in PowerShell, `uname` in Git Bash (MINGW or CYGWIN)
-- `rg`, `fd`, `bat` and `jq` are installed with winget.
-  The nix tooling (`nixfmt`, `nixd`, `dix`, `nix`, `uv`) lives in trfwsl:
+- `rg`, `fd`, `bat`, `jq` and `uv`/`uvx` are installed with winget.
+  The nix tooling (`nixfmt`, `nixd`, `dix`, `nix`) lives in trfwsl:
   run it with `wsl.exe -d NixOS -- <cmd>`
 - The Bash tool is Git Bash
   (GNU `sed` and coreutils); the primary shell is PowerShell 7 (`pwsh`).
   There is no zsh and no nixpkgs bash
 - Not declarative: install Windows-native tools with `winget`,
   not the nix rules above.
-  No nix or `uv` on Windows itself: use WSL
+  No nix on Windows itself: use WSL
 - `$NOTES`, `$OBSD` and `~/nix-config` are absent,
   so the notes import resolves to nothing:
   work on notes and nix-config from a nix host
