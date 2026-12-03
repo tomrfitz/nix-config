@@ -5,10 +5,11 @@
 
 input=$(cat)
 
+# jq -b: Windows jq ends lines in CRLF, leaving a CR in the last segment; a no-op elsewhere.
 # One jq pass. Fields are joined with the unit separator, not tabs: read collapses
 # runs of whitespace delimiters, which would shift fields after an empty one.
 IFS=$'\x1f' read -r model effort pct size five seven dir name < <(
-    jq -r '[
+    jq -rb '[
     .model.display_name // "?",
     .effort.level // "",
     (.context_window.used_percentage // 0 | floor),
