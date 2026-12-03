@@ -25,6 +25,7 @@
     "defaultMode": "auto"
   },
   "model": "opus",
+  "remoteControlAtStartup": true,
   "hooks": {
     "SessionStart": [
       {
