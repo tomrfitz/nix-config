@@ -466,6 +466,11 @@ PRs + main CI: the same check → darwin (no automerge)
 daily CI:      fail if flake.lock hasn't changed on main for 10 days (watchdog)
 ```
 
+To check a binary cache hit, read the exit status of
+`nix path-info --store https://tomrfitz.cachix.org <path>` (a miss prints the
+path, then an error, and exits 1; pipe nothing through `head`/`tail`) or fetch
+`<cache>/<hash>.narinfo` and expect HTTP 200.
+
 Key files, status checks
 and diagnosing a failed run: the `auto-update` skill
 (`.claude/skills/auto-update/SKILL.md`).

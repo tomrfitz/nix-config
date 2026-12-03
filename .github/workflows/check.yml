@@ -47,6 +47,11 @@ jobs:
         needs: check
         runs-on: macos-latest
         timeout-minutes: 240
+        # Only a push to main enters the cachix environment, which holds the
+        # push token (CACHIX) and admits only main. Every other run gets an
+        # empty name, so it enters no environment and has no token: it still
+        # builds and pulls, cachix-action just skips the push.
+        environment: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && 'cachix' || '' }}
         steps:
             - uses: actions/checkout@v6
 

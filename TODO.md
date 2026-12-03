@@ -424,6 +424,20 @@ All decided 2026-09-03: disko and nix-topology dropped
 pi configured everywhere; Zen stays a cask;
 the standalone home-manager CLI dropped; niri went home-manager native.
 
+## Cachix push hardening (2026-12-02)
+
+- [ ] `scripts/build-uncached.sh` filters only the names of the top-level
+      derivations it builds, so uncached dependencies of an allowlisted
+      derivation reach the public cache whatever their name or licence.
+      Add a check that refuses to push any path whose derivation is unfree
+      (`meta.unfree`): build with unfree evaluation disallowed (nixpkgs' default
+      `allowUnfree = false`, so an unfree dependency fails the build instead of
+      being pushed), or walk the closure's derivers with `nix derivation show`
+      and fail the job before cachix-action's post step pushes.
+- [ ] After the user sets the `cachix` environment secret,
+      delete the repo-level `CACHIX` secret
+      and confirm a main push run still pushes.
+
 ## Upstream Watchlist
 
 - [ ] `REVISIT(upstream): remove polkit-agent-helper@ video4linux override on trfnix once an upstream fix lands. nixpkgs#486044 (merged 2026-04-02) only covers FIDO/hidraw; howdy needs video4linux. Tracked upstream as an open issue with no PR (last activity 2026-06-21) — filing the nixpkgs PR (pattern: #507200) is the exit path. ref: https://github.com/NixOS/nixpkgs/issues/483867; checked: 2026-11-19`

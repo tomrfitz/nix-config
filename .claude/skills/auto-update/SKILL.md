@@ -19,7 +19,8 @@ The schedule is in the root `AGENTS.md` (Automation).
   (GitHub's rule for github-actions[bot] since 2026-06;
   the repo's first-time-contributor setting covers only forks)
 - `.github/workflows/check.yml` + `scripts/build-uncached.sh` — the checks,
-  the Cachix build (secret `CACHIX`, the cache's auth token;
+  the Cachix build (secret `CACHIX`, the cache's auth token,
+  held by the `cachix` environment, which only pushes to main enter;
   a cold run takes ~20 min) and the bump PR's merge.
   Only allowlisted, free derivations get built:
   unfree vendor repackages must stay out of a public cache,
@@ -27,8 +28,8 @@ The schedule is in the root `AGENTS.md` (Automation).
   A merge made with `GITHUB_TOKEN` starts no push run on main,
   which the PR's run already covered
 - `scripts/auto-update.sh` — trfwsl's pipeline
-  (phases 0–4; it no longer bumps or pushes,
-  so its deploy key needs only read access)
+  (phases 0–4; it no longer bumps or pushes; its deploy key is read-only,
+  re-added that way 2026-12-02)
 - `modules/nixos/system/auto-update.nix` — systemd services/timers + msmtp
 - `modules/darwin/system/auto-rebuild.nix` — root launchd daemon on each Mac
   (unattended; user sudo is Touch ID-only).
