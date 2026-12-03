@@ -1,9 +1,11 @@
 # Global AGENTS.md
 
 Project-agnostic guidance for AI coding agents.
-Deployed to `~/.config/AGENTS.md`, `~/.config/claude/CLAUDE.md`,
+Deployed on nix hosts to `~/.config/AGENTS.md`, `~/.config/claude/CLAUDE.md`,
 `~/.omp/agent/AGENTS.md`,
-`~/.pi/agent/AGENTS.md` and Codex's home by home-manager.
+`~/.pi/agent/AGENTS.md` and Codex's home by home-manager;
+copied by hand to `%USERPROFILE%\.claude\CLAUDE.md` on the Windows PC.
+Host-specific facts are in Tools, under Nix hosts and Windows (NT).
 
 ## Principles
 
@@ -54,18 +56,6 @@ be understandable and contributable by others.
 
 ## Tools
 
-- Installed on every host: `rg`, `fd`, `bat`, `jq`, `nixfmt`, `nixd`, `dix`
-- Harnesses don't say which machine a session runs on:
-  check `hostname -s` before naming a host
-  (Claude Code gets it from a SessionStart hook)
-- The userland on `PATH` is GNU on every host, macOS included
-  (`sed`, `grep`, `find`, `awk`, `tar`, coreutils):
-  write `sed -i`, never BSD's `sed -i ''`
-- Claude Code, pi and omp run commands in nixpkgs' bash 5 from the system
-  profile (`/run/current-system/sw/bin/bash`), not macOS's `/bin/bash` 3.2 or
-  the user's zsh, which word-splits and globs differently.
-  A command sent over `ssh` runs in the remote login shell, zsh on every host:
-  quote globs and `?` there, and don't start a word with `=`
 - Trust tool output (LSPs, linters, formatters) over your own reasoning
   for syntax, style, and correctness —
   they encode more collective experience than any one agent has.
@@ -90,10 +80,21 @@ be understandable and contributable by others.
 - **Nix:** format with `nixfmt`, use `nixd` as LSP
 - **Python:** use astral's suite (`uv`, `ruff`, `ty`)
 
-## Validation & side effects
+### Nix hosts
 
-- Prefer dry-run/check before apply;
-  never mutate live systems without explicit request
+- Installed on every nix host: `rg`, `fd`, `bat`, `jq`, `nixfmt`, `nixd`, `dix`
+- Harnesses don't say which machine a session runs on:
+  check `hostname -s` before naming a host
+  (Claude Code gets it from a SessionStart hook)
+- The userland on `PATH` is GNU on every nix host, macOS included
+  (`sed`, `grep`, `find`, `awk`, `tar`, coreutils):
+  write `sed -i`, never BSD's `sed -i ''`
+- Claude Code, pi and omp run commands in nixpkgs' bash 5 from the system
+  profile (`/run/current-system/sw/bin/bash`), not macOS's `/bin/bash` 3.2 or
+  the user's zsh, which word-splits and globs differently.
+  A command sent over `ssh` runs in the remote login shell,
+  zsh on every nix host: quote globs and `?` there,
+  and don't start a word with `=`
 - The user's machines are declarative
   (nix, home-manager, a per-project flake and direnv).
   Use the tools the dev shell puts on `PATH`; never install imperatively
@@ -108,6 +109,32 @@ be understandable and contributable by others.
   For a Python tool or library nixpkgs lacks,
   `uvx` or `uv run --with` is the same kind of one-off.
   A tool a project needs again belongs in its devShell.
+
+### Windows (NT)
+
+The gaming PC (tomrfitz-pc) runs Claude Code natively.
+Its WSL guest, trfwsl, is NixOS-WSL and counts as a nix host.
+
+- Tell it apart with `hostname`
+  (plain: `hostname -s` fails in Git Bash),
+  or `$env:OS` in PowerShell, `uname` in Git Bash (MINGW or CYGWIN)
+- `rg`, `fd`, `bat` and `jq` are installed with winget.
+  The nix tooling (`nixfmt`, `nixd`, `dix`, `nix`, `uv`) lives in trfwsl:
+  run it with `wsl.exe -d NixOS -- <cmd>`
+- The Bash tool is Git Bash
+  (GNU `sed` and coreutils); the primary shell is PowerShell 7 (`pwsh`).
+  There is no zsh and no nixpkgs bash
+- Not declarative: install Windows-native tools with `winget`,
+  not the nix rules above.
+  No nix or `uv` on Windows itself: use WSL
+- `$NOTES`, `$OBSD` and `~/nix-config` are absent,
+  so the notes import resolves to nothing:
+  work on notes and nix-config from a nix host
+
+## Validation & side effects
+
+- Prefer dry-run/check before apply;
+  never mutate live systems without explicit request
 - Understand which commands are idempotent
   (read-only queries, formatting checks)
   vs stateful (installs, deployments, database migrations)
