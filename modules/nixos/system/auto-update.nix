@@ -126,8 +126,8 @@ in
         timerConfig = {
           OnCalendar = "*-*-* 04:45:00";
           RandomizedDelaySec = "5min";
-          # Fire a missed run on next boot — WSL is regularly down at 04:45
-          # (no auto-start with Windows; Windows updates kill it).
+          # Fire a missed run on next boot — WSL can be down at 04:45
+          # (Windows updates kill it; the Start-NixOS-WSL task restarts it).
           Persistent = true;
         };
       };

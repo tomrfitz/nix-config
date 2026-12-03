@@ -155,18 +155,16 @@ unlocked lenis).
      and `scutil --dns` listed both the resolver and the search domain.
      Suspect Mullvad's DNS takeover while connected:
      retest with Mullvad on before touching Tailscale.
-  2. The PC's OpenSSH `DefaultShell` change and the tests of the SSH entries:
-     in the user's private notes.
-  3. The status line as a mod, so it also shows in the desktop app
+  2. The status line as a mod, so it also shows in the desktop app
      (the `plugin-authoring` skill; <https://claude.com/blog/claude-code-mods>).
-  4. A project agent kit in `templates/`: an AGENTS.md skeleton,
+  3. A project agent kit in `templates/`: an AGENTS.md skeleton,
      plus `.claude/settings.json` with a SessionStart hook writing
      `direnv export bash` to `$CLAUDE_ENV_FILE` (desktop sessions don't get
      direnv) and a formatter hook.
      Later, link `config/skills/` into pi too.
 - **Unverified:**
-  - `wsl.exe -e` one-shots under PowerShell quoting,
-    and the `trfwsl-oob` RemoteCommand.
+  - `ssh tomrfitz-pc 'wsl.exe -d NixOS -- <cmd>'` over SSH
+    (works run locally; the `-e` form fails over SSH: no NixOS PATH).
   - Whether the desktop Code tab shows the shell status line:
     its docs don't mention one.
 - **Verified after the `nrsl` switch (2026-10-03):** a fresh session's context

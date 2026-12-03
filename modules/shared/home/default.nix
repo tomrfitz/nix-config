@@ -123,9 +123,9 @@
         ControlPersist = "3600";
       };
       "trfnix trfwsl trflab".ForwardAgent = true;
-      # trfwsl's Windows host, reached over the tailnet. Needs the PC's OpenSSH
-      # DefaultShell set to PowerShell (wsl.exe there rejects sshd's `-c`); then
-      # one-shots work: ssh tomrfitz-pc 'wsl.exe -d NixOS -e <cmd>'.
+      # trfwsl's Windows host, reached over the tailnet; its OpenSSH DefaultShell
+      # is pwsh. One-shots into trfwsl: ssh tomrfitz-pc 'wsl.exe -d NixOS -- <cmd>'
+      # (`--` goes through the login shell; `-e` skips it and NixOS's PATH).
       "tomrfitz-pc".User = ''"thomas fitzgerald"'';
       # Interactive shell in trfwsl through Windows, for when trfwsl's own
       # Tailscale is down.
