@@ -145,11 +145,16 @@
   xdg.configFile."AGENTS.md".source = ../../../config/agents.md; # generic
   # Claude Code, pi and omp get theirs through their own modules (claude-code.nix,
   # pi.nix, omp.nix). Codex CLI too: with preferXdgDirectories its home
-  # is ~/.config/codex (CODEX_HOME), and with no settings declared it keeps its
-  # own config.toml. The ChatGPT app's Codex ignores CODEX_HOME and uses ~/.codex.
+  # is ~/.config/codex (CODEX_HOME), which the ChatGPT app's Codex shares. Its
+  # config.toml stays writable: the app writes plugins and versioned MCP paths
+  # there, so activation merges only the declared keys in.
   programs.codex = {
     enable = true;
     context = ../../../config/agents.md;
+    mutableSettings = true;
+    # Global and project AGENTS.md together pass Codex's 32 KiB default, which
+    # truncates them.
+    settings.project_doc_max_bytes = 65536;
   };
   # Antigravity CLI (`agy`), Google's terminal agent on the AI Pro plan; run
   # `agy` once to log in. Not XDG: its config, rules and login live under
