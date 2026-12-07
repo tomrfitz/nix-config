@@ -8,12 +8,12 @@ input=$(cat)
 # jq -b: Windows jq ends lines in CRLF, leaving a CR in the last segment; a no-op elsewhere.
 # One jq pass. Fields are joined with the unit separator, not tabs: read collapses
 # runs of whitespace delimiters, which would shift fields after an empty one.
-IFS=$'\x1f' read -r model effort pct size five seven dir name < <(
+IFS=$'\x1f' read -r model effort pct tokens five seven dir name < <(
     jq -rb '[
     .model.display_name // "?",
     .effort.level // "",
     (.context_window.used_percentage // 0 | floor),
-    .context_window.context_window_size // 0,
+    (.context_window.total_input_tokens // 0 | floor),
     (.rate_limits.five_hour.used_percentage // "" | if . == "" then . else floor end),
     (.rate_limits.seven_day.used_percentage // "" | if . == "" then . else floor end),
     .workspace.current_dir // .cwd // "",
@@ -24,8 +24,9 @@ IFS=$'\x1f' read -r model effort pct size five seven dir name < <(
 paint() { printf '\033[%sm%s\033[0m' "$1" "$2"; }
 sep=$(paint 2 ' │ ')
 
-# Context: yellow from 150k tokens or 50%, red from 300k or 75% (when to hand off).
-tokens=$((pct * size / 100))
+# Context: tokens in the window, and the percentage of the auto-compact window
+# (of the full window when none applies) used. Yellow from 150k tokens or 50%,
+# red from 300k or 75%, near compaction (when to hand off).
 color=32
 if ((tokens >= 300000 || pct >= 75)); then
     color=31
