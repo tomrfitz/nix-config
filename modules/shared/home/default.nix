@@ -142,7 +142,7 @@
   home.file.".ssh/sockets/.keep".text = "";
 
   # ── Agent instructions (each tool looks for instructions at a different path) ──
-  xdg.configFile."AGENTS.md".source = ../../../config/agents.md; # generic / Gemini
+  xdg.configFile."AGENTS.md".source = ../../../config/agents.md; # generic
   # Claude Code, pi and omp get theirs through their own modules (claude-code.nix,
   # pi.nix, omp.nix). Codex CLI too: with preferXdgDirectories its home
   # is ~/.config/codex (CODEX_HOME), and with no settings declared it keeps its
@@ -150,6 +150,14 @@
   programs.codex = {
     enable = true;
     context = ../../../config/agents.md;
+  };
+  # Antigravity CLI (`agy`), Google's terminal agent on the AI Pro plan; run
+  # `agy` once to log in. Not XDG: its config, rules and login live under
+  # ~/.gemini, and it reads global rules from ~/.gemini/AGENTS.md (and GEMINI.md).
+  # `agy acp` is its built-in ACP server for editors.
+  programs.antigravity-cli = {
+    enable = true;
+    context.AGENTS = ../../../config/agents.md;
   };
 
   # Skills for every project, in the Agent Skills user directory that omp and pi
