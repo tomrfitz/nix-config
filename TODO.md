@@ -438,6 +438,16 @@ the standalone home-manager CLI dropped; niri went home-manager native.
       delete the repo-level `CACHIX` secret
       and confirm a main push run still pushes.
 
+## Zen ids now derived upstream (2026-12-10)
+
+Since the zen-browser-flake bump 10dbd37 → 5232fa8,
+space and pin ids derive from the attribute path,
+and eval warns on the explicit ids `modules/shared/home/zen.nix` sets on 3
+spaces and 31 pins.
+Upstream says to drop the `id` lines and reference `spaces."<name>".id`;
+the next switch then moves Zen's state to the derived ids.
+Do it while watching Zen across one switch; the warning breaks nothing.
+
 ## Upstream Watchlist
 
 - [ ] `REVISIT(upstream): remove polkit-agent-helper@ video4linux override on trfnix once an upstream fix lands. nixpkgs#486044 (merged 2026-04-02) only covers FIDO/hidraw; howdy needs video4linux. Tracked upstream as an open issue with no PR (last activity 2026-06-21) — filing the nixpkgs PR (pattern: #507200) is the exit path. ref: https://github.com/NixOS/nixpkgs/issues/483867; checked: 2026-11-19`
