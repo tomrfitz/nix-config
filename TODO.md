@@ -459,6 +459,9 @@ the standalone home-manager CLI dropped; niri went home-manager native.
   Otherwise nothing pending.
   (kagi.nix was deleted in commit 3 on 2026-09-03; it lives in git history,
   and `programs.mcp` would be the way back.)
+- **Lunch Money guard switched on every Mac** → drop the `lunchmoneyTaintMarks`
+  activation in `modules/shared/home/lunchmoney.nix`, which carries marks made
+  before 2026-12-10 out of TMPDIR.
 - **trflab comes online** → replace the hand-rolled update pipeline
   (bump PR → CI build → cache → `auto-update.sh` / `auto-rebuild.nix`)
   with the fewest tools that cover every stage, least glue between them:

@@ -8,10 +8,13 @@
 # per-launch prompt is part of why kagi was cut; see TODO.md, 2026-09-03).
 #
 # Privacy: transaction-level data may be read in a session but must not
-# persist. After any transaction or recurring-item tool runs, the session is
+# persist. Before any transaction or recurring-item tool runs, the session is
 # marked, and from then on writes to agent memory and to the notes repo are
 # denied. That mirrors Claude's Personal Finance, whose chats stay out of
 # memory. Bash is checked by substring, so it is a guard, not a sandbox.
+# The guard fails closed: if a hook cannot mark or check the session, errors
+# or times out, the call it guards is blocked. Marks live in XDG state, not
+# TMPDIR, so they outlast a reboot and a resumed session stays marked.
 {
   config,
   lib,
@@ -21,6 +24,7 @@
 let
   financeDir = "${config.home.homeDirectory}/Documents/finance";
   bin = "${config.home.profileDirectory}/bin";
+  marks = "${config.xdg.stateHome}/claude-lunchmoney-taint";
 
   server = pkgs.buildNpmPackage (finalAttrs: {
     pname = "lunchmoney-mcp";
@@ -51,17 +55,33 @@ let
     '';
   };
 
-  # Hook command: `taint` marks the session (PostToolUse); `check` denies a
-  # memory or notes write from a marked session (PreToolUse).
+  # Hook command, PreToolUse: `taint` marks the session before a transaction
+  # tool runs, so a failed mark blocks the read; `check` denies a memory or
+  # notes write from a marked session. Any error exits 2, which blocks the
+  # call even where `onFailure` is not honoured.
   lunchmoney-guard = pkgs.writeShellApplication {
     name = "lunchmoney-guard";
     runtimeInputs = [ pkgs.jq ];
     text = ''
+      if [[ ''${1-} == taint ]]; then
+        why="it could not mark this session as holding Lunch Money transaction data"
+      else
+        why="it could not tell whether this session has read Lunch Money transaction data"
+      fi
+      trap 'rc=$?; if ((rc != 0)); then
+        echo "lunchmoney-guard ''${1-} failed, so this call is blocked: $why." >&2
+        exit 2
+      fi' EXIT
       input=$(cat)
-      marks="''${TMPDIR:-/tmp}/claude-lunchmoney-taint"
-      mark="$marks/$(jq -r .session_id <<<"$input")"
+      marks=${lib.escapeShellArg marks}
+      session=$(jq -er '.session_id | strings | select(test("^[A-Za-z0-9_-]+$"))' <<<"$input")
+      mark="$marks/$session"
+      # A searchable directory makes a missing mark mean "unmarked", not
+      # "unreadable".
+      mkdir -p "$marks"
+      [[ -x $marks ]] || exit 1
       case "$1" in
-        taint) mkdir -p "$marks" && touch "$mark" ;;
+        taint) touch "$mark" ;;
         check)
           [[ -e $mark ]] || exit 0
           target=$(jq -r '.tool_input | .file_path // .notebook_path // .command // ""' <<<"$input")
@@ -75,6 +95,7 @@ let
               ;;
           esac
           ;;
+        *) exit 1 ;;
       esac
     '';
   };
@@ -86,6 +107,9 @@ let
     type = "command";
     command = "${bin}/lunchmoney-guard ${verb}";
     timeout = 5;
+    # Block the guarded call when the hook fails or times out (v2.1.295+);
+    # ref: https://code.claude.com/docs/en/hooks
+    onFailure = "block";
   };
   settings = {
     enabledMcpjsonServers = [ "lunchmoney" ];
@@ -100,20 +124,16 @@ let
         "update_user_account_settings"
       ];
     };
-    hooks = {
-      PostToolUse = [
-        {
-          matcher = "mcp__lunchmoney__.*(transaction|recurring).*";
-          hooks = [ (guard "taint") ];
-        }
-      ];
-      PreToolUse = [
-        {
-          matcher = "Write|Edit|MultiEdit|NotebookEdit|Bash";
-          hooks = [ (guard "check") ];
-        }
-      ];
-    };
+    hooks.PreToolUse = [
+      {
+        matcher = "mcp__lunchmoney__.*(transaction|recurring).*";
+        hooks = [ (guard "taint") ];
+      }
+      {
+        matcher = "Write|Edit|MultiEdit|NotebookEdit|Bash";
+        hooks = [ (guard "check") ];
+      }
+    ];
   };
 
   # Written as plain files, not home.file links: ~/Documents syncs to iCloud,
@@ -139,4 +159,17 @@ in
       '') files
     )
   );
+
+  # Carry marks made before 2026-12-10 out of TMPDIR, which a reboot clears.
+  # Drop once every Mac has switched: TODO.md, Deferred.
+  home.activation.lunchmoneyTaintMarks = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    # The old hook wrote to its own ''${TMPDIR:-/tmp}: check each candidate.
+    for tmp in ${lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''"$(/usr/bin/getconf DARWIN_USER_TEMP_DIR)"''} "''${TMPDIR:-/tmp}" /tmp; do
+      legacy=''${tmp%/}/claude-lunchmoney-taint
+      [[ $tmp == /* && -d $legacy ]] || continue
+      run mkdir -p ${lib.escapeShellArg marks}
+      run find "$legacy" -maxdepth 1 -type f -user "$(id -u)" \
+        -exec cp -p -t ${lib.escapeShellArg marks} {} +
+    done
+  '';
 }
