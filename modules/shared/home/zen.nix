@@ -237,275 +237,204 @@ in
         };
       };
 
-      # ── Spaces ─────────────────────────────────────────────────────
+      # ── Spaces and pins ────────────────────────────────────────────
+      # Ids derive from the attribute path, so renaming a space or pin keeps its
+      # state; reference one as `profile.spaces.<name>.id`. Pins live in their
+      # space, and a folder holds its children, which inherit its space.
       spacesForce = true;
+      pinsForce = true;
       spaces =
         let
-          c = profile.containers;
-        in
-        {
-          Home = {
-            id = "3d8cb7d3-d268-4ddb-b998-912bfa854d6b";
-            icon = "🏠";
-            container = c.Personal.id;
-            position = 1000;
-          };
-          Games = {
-            id = "a4d06f1e-4d54-4a2f-866a-c4631f719cb2";
-            icon = "🏓";
-            container = c.Personal.id;
-            position = 2000;
-          };
-          Lab = {
-            id = "{85ff3e10-eb35-4687-9171-5967177dea1a}";
-            icon = "🖥️";
-            container = c.Personal.id;
-            position = 3000;
-          };
-        };
-
-      # ── Pins ───────────────────────────────────────────────────────
-      pinsForce = true;
-      pins =
-        let
-          s = profile.spaces;
+          personal = profile.containers.Personal.id;
           # The homelab's tailnet host: the Windows apps until trflab is up.
           # A bare MagicDNS name, which the tailnet's search domain completes,
           # keeps the tailnet's name out of this public repo.
           lab = "http://tomrfitz-pc";
         in
         {
-          # ── Home essentials ──
-          Calendar = {
-            id = "{546956cc-2d37-491a-81ee-e11d6bed941d}";
-            url = "https://calendar.google.com/calendar/u/0/r";
-            workspace = s.Home.id;
-            container = profile.containers.Personal.id;
-            position = 0;
-            isEssential = true;
-          };
-          "Folding@home" = {
-            id = "{10b26dc3-daec-4a78-81b5-5a65de407bce}";
-            url = "https://v8-4.foldingathome.org/machines";
-            workspace = s.Home.id;
-            container = profile.containers.Personal.id;
-            position = 1;
-            isEssential = true;
-          };
-          ActivityWatch = {
-            id = "{4693bca9-de9c-4307-a6ba-e92ddc1b319b}";
-            url = "http://localhost:5600/#/activity/${hostName}/view/";
-            workspace = s.Home.id;
-            container = profile.containers.Personal.id;
-            position = 2;
-            isEssential = true;
+          Home = {
+            icon = "🏠";
+            container = personal;
+            position = 1000;
+            pins = {
+              # ── Essentials ──
+              Calendar = {
+                url = "https://calendar.google.com/calendar/u/0/r";
+                container = personal;
+                position = 0;
+                isEssential = true;
+              };
+              "Folding@home" = {
+                url = "https://v8-4.foldingathome.org/machines";
+                container = personal;
+                position = 1;
+                isEssential = true;
+              };
+              ActivityWatch = {
+                url = "http://localhost:5600/#/activity/${hostName}/view/";
+                container = personal;
+                position = 2;
+                isEssential = true;
+              };
+
+              # ── Regular pins ──
+              Bluesky = {
+                url = "https://bsky.app/";
+                container = personal;
+                position = 3;
+              };
+              GitHub = {
+                url = "https://github.com/";
+                container = personal;
+                position = 4;
+              };
+              Reddit = {
+                url = "https://www.reddit.com/";
+                container = personal;
+                position = 5;
+              };
+              Twitch = {
+                url = "https://www.twitch.tv/";
+                container = personal;
+                position = 6;
+              };
+              Twitter = {
+                url = "https://x.com/";
+                container = personal;
+                position = 7;
+              };
+              YouTube = {
+                url = "https://www.youtube.com/";
+                container = personal;
+                position = 8;
+              };
+            };
           };
 
-          # ── Home regular pins ──
-          Bluesky = {
-            id = "{97dbe9c2-e653-4172-b58e-fe9b05ecb03b}";
-            url = "https://bsky.app/";
-            workspace = s.Home.id;
-            container = profile.containers.Personal.id;
-            position = 3;
-          };
-          GitHub = {
-            id = "{f7f06ed2-bd65-4c81-9697-669b4865e1d3}";
-            url = "https://github.com/";
-            workspace = s.Home.id;
-            container = profile.containers.Personal.id;
-            position = 4;
-          };
-          Reddit = {
-            id = "{c7ffb244-086a-47ad-b9d8-f4282ecb5299}";
-            url = "https://www.reddit.com/";
-            workspace = s.Home.id;
-            container = profile.containers.Personal.id;
-            position = 5;
-          };
-          Twitch = {
-            id = "{07e53f29-8af6-411a-9828-cf40c3721b58}";
-            url = "https://www.twitch.tv/";
-            workspace = s.Home.id;
-            container = profile.containers.Personal.id;
-            position = 6;
-          };
-          Twitter = {
-            id = "{90c1d6fd-27a7-4cee-9715-132d77434cb5}";
-            url = "https://x.com/";
-            workspace = s.Home.id;
-            container = profile.containers.Personal.id;
-            position = 7;
-          };
-          YouTube = {
-            id = "{9d8d2dc9-10b2-423d-8685-31998e299bbc}";
-            url = "https://www.youtube.com/";
-            workspace = s.Home.id;
-            container = profile.containers.Personal.id;
-            position = 8;
+          Games = {
+            icon = "🏓";
+            container = personal;
+            position = 2000;
+            pins = {
+              # ── Folders ──
+              IC = {
+                container = personal;
+                position = 10;
+                pins = {
+                  "IC Stats" = {
+                    url = "https://ic.byteglow.com/stats";
+                    container = personal;
+                    position = 0;
+                  };
+                  "IC Spoilers" = {
+                    url = "https://emmotes.github.io/";
+                    container = personal;
+                    position = 0;
+                  };
+                  "IC Formations" = {
+                    url = "https://docs.google.com/spreadsheets/d/1HDlLICXJvrs5jX609Cnud27UtNIoC-lPnIE3uLKJNe4/edit?gid=615343479#gid=615343479";
+                    container = personal;
+                    position = 0;
+                  };
+                  "IC Observe" = {
+                    url = "https://docs.google.com/spreadsheets/d/1yZ6nKKcUPOQT9jsq6Gw5qoxSf_azWLUm3rEry28f9n8/edit?gid=949133861#gid=949133861";
+                    container = personal;
+                    position = 0;
+                  };
+                  "IC Kas" = {
+                    url = "https://docs.google.com/document/d/1IKIrkOHXYRpJ2-_HPQeE04Pqd_jIEUDhxGvMNMPGaTk/edit?tab=t.pxjgqjfm0743";
+                    container = personal;
+                    position = 0;
+                  };
+                  "IC Mehen" = {
+                    url = "https://docs.google.com/document/d/1XG31IPkB4EuE06sETZBDVfX_OTC6mLlaa7YdNrMTR8Q/edit?tab=t.0#heading=h.6o78l5dqj4bn";
+                    container = personal;
+                    position = 0;
+                  };
+                };
+              };
+              TFT = {
+                container = personal;
+                position = 20;
+                pins = {
+                  "tactics.tools" = {
+                    url = "https://tactics.tools/";
+                    container = personal;
+                    position = 0;
+                  };
+                  TFTAcademy = {
+                    url = "https://tftacademy.com/tierlist/comps";
+                    container = personal;
+                    position = 0;
+                  };
+                  MetaTFT = {
+                    url = "https://www.metatft.com/comps";
+                    container = personal;
+                    position = 0;
+                  };
+                };
+              };
+
+              # ── Regular pins ──
+              "Melvor Wiki" = {
+                url = "https://wiki.melvoridle.com/w/What_to_level_first#Laid_Back";
+                container = personal;
+                position = 14;
+              };
+              "SWGOH Store" = {
+                url = "https://store.galaxy-of-heroes.starwars.ea.com/";
+                container = personal;
+                position = 15;
+              };
+              "OP.GG" = {
+                url = "https://op.gg/";
+                container = personal;
+                position = 16;
+              };
+            };
           };
 
           # ── Homelab ── only what runs on Windows today. trfwsl's fuller list (Jellyfin,
           # Jellyseerr, Immich, Bookshelf, Bazarr, Calibre, Tandoor, Spliit) is in
           # `git show 183ad2a:modules/shared/home/zen.nix` for trflab.
-          Plex = {
-            id = "{88265c48-a298-4d0a-85f8-2d4cb17131b4}";
-            url = "${lab}:32400/web/";
-            workspace = s.Lab.id;
-            position = 0;
-          };
-          Tautulli = {
-            id = "{98441c65-8f0b-4e8c-850f-d74941e15f21}";
-            url = "${lab}:8181/";
-            workspace = s.Lab.id;
-            position = 1;
-          };
-          Sonarr = {
-            id = "{01aa9f31-036a-4831-a955-f25bf107e9f6}";
-            url = "${lab}:8989/";
-            workspace = s.Lab.id;
-            position = 2;
-          };
-          Radarr = {
-            id = "{ac5052b3-9b4d-4a2f-8d31-c7efc88e5d67}";
-            url = "${lab}:7878/";
-            workspace = s.Lab.id;
-            position = 3;
-          };
-          Lidarr = {
-            id = "{32b376e2-3a62-4e24-bdf0-585631717e67}";
-            url = "${lab}:8686/";
-            workspace = s.Lab.id;
-            position = 4;
-          };
-          Readarr = {
-            id = "{24875b71-2158-4334-afa5-0c1e9be92399}";
-            url = "${lab}:8787/";
-            workspace = s.Lab.id;
-            position = 5;
-          };
-          Prowlarr = {
-            id = "{f37d8f1f-8f7e-46a5-90f8-7481b77be7bd}";
-            url = "${lab}:9696/";
-            workspace = s.Lab.id;
-            position = 6;
-          };
-          SABnzbd = {
-            id = "{0dab148c-07e5-4863-8b7b-8f10258f4d4f}";
-            url = "${lab}:8080/";
-            workspace = s.Lab.id;
-            position = 7;
-          };
-
-          # ── Games folders ──
-          TFT = {
-            id = "{e20a5134-d938-44ac-af50-5a4cce34b47c}";
-            workspace = s.Games.id;
-            container = profile.containers.Personal.id;
-            position = 20;
-            isGroup = true;
-          };
-          IC = {
-            id = "{e5a492ab-b3b7-4571-8bb0-c9b19a501b33}";
-            workspace = s.Games.id;
-            container = profile.containers.Personal.id;
-            position = 10;
-            isGroup = true;
-          };
-
-          # ── Games regular pins ──
-          "tactics.tools" = {
-            id = "{364c8533-1d55-40f1-99bc-411ade98ac40}";
-            url = "https://tactics.tools/";
-            workspace = s.Games.id;
-            container = profile.containers.Personal.id;
-            position = 0;
-            folderParentId = "{e20a5134-d938-44ac-af50-5a4cce34b47c}";
-          };
-          TFTAcademy = {
-            id = "{bd8a42f5-25bd-4619-a654-3d124ae82e3f}";
-            url = "https://tftacademy.com/tierlist/comps";
-            workspace = s.Games.id;
-            container = profile.containers.Personal.id;
-            position = 0;
-            folderParentId = "{e20a5134-d938-44ac-af50-5a4cce34b47c}";
-          };
-          MetaTFT = {
-            id = "{c313a302-5bb6-4460-aaa8-e446c1301b28}";
-            url = "https://www.metatft.com/comps";
-            workspace = s.Games.id;
-            container = profile.containers.Personal.id;
-            position = 0;
-            folderParentId = "{e20a5134-d938-44ac-af50-5a4cce34b47c}";
-          };
-          "Melvor Wiki" = {
-            id = "{62d3f515-c16e-437e-841f-0e4972e305de}";
-            url = "https://wiki.melvoridle.com/w/What_to_level_first#Laid_Back";
-            workspace = s.Games.id;
-            container = profile.containers.Personal.id;
-            position = 14;
-          };
-          "SWGOH Store" = {
-            id = "{68ea95bb-acbe-4104-8937-51fd8e0c4995}";
-            url = "https://store.galaxy-of-heroes.starwars.ea.com/";
-            workspace = s.Games.id;
-            container = profile.containers.Personal.id;
-            position = 15;
-          };
-          "OP.GG" = {
-            id = "{7f8bc5e5-e09a-4150-b995-b5a2222dbff3}";
-            url = "https://op.gg/";
-            workspace = s.Games.id;
-            container = profile.containers.Personal.id;
-            position = 16;
-          };
-          "IC Stats" = {
-            id = "{77949796-7f82-4536-ad84-34d65f3a04a9}";
-            url = "https://ic.byteglow.com/stats";
-            workspace = s.Games.id;
-            container = profile.containers.Personal.id;
-            position = 0;
-            folderParentId = "{e5a492ab-b3b7-4571-8bb0-c9b19a501b33}";
-          };
-          "IC Spoilers" = {
-            id = "{813d8e7b-c229-4e23-b8df-c5ed3b37cafe}";
-            url = "https://emmotes.github.io/";
-            workspace = s.Games.id;
-            container = profile.containers.Personal.id;
-            position = 0;
-            folderParentId = "{e5a492ab-b3b7-4571-8bb0-c9b19a501b33}";
-          };
-          "IC Formations" = {
-            id = "{37329734-b284-4835-91a7-e478fcdddcd3}";
-            url = "https://docs.google.com/spreadsheets/d/1HDlLICXJvrs5jX609Cnud27UtNIoC-lPnIE3uLKJNe4/edit?gid=615343479#gid=615343479";
-            workspace = s.Games.id;
-            container = profile.containers.Personal.id;
-            position = 0;
-            folderParentId = "{e5a492ab-b3b7-4571-8bb0-c9b19a501b33}";
-          };
-          "IC Observe" = {
-            id = "{e8c774fe-4978-44fc-8929-53742fbaa48e}";
-            url = "https://docs.google.com/spreadsheets/d/1yZ6nKKcUPOQT9jsq6Gw5qoxSf_azWLUm3rEry28f9n8/edit?gid=949133861#gid=949133861";
-            workspace = s.Games.id;
-            container = profile.containers.Personal.id;
-            position = 0;
-            folderParentId = "{e5a492ab-b3b7-4571-8bb0-c9b19a501b33}";
-          };
-          "IC Kas" = {
-            id = "{9427e497-bf94-4df9-92ae-61c0440782a8}";
-            url = "https://docs.google.com/document/d/1IKIrkOHXYRpJ2-_HPQeE04Pqd_jIEUDhxGvMNMPGaTk/edit?tab=t.pxjgqjfm0743";
-            workspace = s.Games.id;
-            container = profile.containers.Personal.id;
-            position = 0;
-            folderParentId = "{e5a492ab-b3b7-4571-8bb0-c9b19a501b33}";
-          };
-          "IC Mehen" = {
-            id = "{9276154f-da97-4600-abdd-731485182ddc}";
-            url = "https://docs.google.com/document/d/1XG31IPkB4EuE06sETZBDVfX_OTC6mLlaa7YdNrMTR8Q/edit?tab=t.0#heading=h.6o78l5dqj4bn";
-            workspace = s.Games.id;
-            container = profile.containers.Personal.id;
-            position = 0;
-            folderParentId = "{e5a492ab-b3b7-4571-8bb0-c9b19a501b33}";
+          Lab = {
+            icon = "🖥️";
+            container = personal;
+            position = 3000;
+            pins = {
+              Plex = {
+                url = "${lab}:32400/web/";
+                position = 0;
+              };
+              Tautulli = {
+                url = "${lab}:8181/";
+                position = 1;
+              };
+              Sonarr = {
+                url = "${lab}:8989/";
+                position = 2;
+              };
+              Radarr = {
+                url = "${lab}:7878/";
+                position = 3;
+              };
+              Lidarr = {
+                url = "${lab}:8686/";
+                position = 4;
+              };
+              Readarr = {
+                url = "${lab}:8787/";
+                position = 5;
+              };
+              Prowlarr = {
+                url = "${lab}:9696/";
+                position = 6;
+              };
+              SABnzbd = {
+                url = "${lab}:8080/";
+                position = 7;
+              };
+            };
           };
         };
 
