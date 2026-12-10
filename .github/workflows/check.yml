@@ -11,6 +11,9 @@ name: Check
 #   6.9 GiB of the runner's 96 GiB free.
 # automerge: on the Update flake.lock PR only, merge the commit both jobs
 #   tested.
+# notify: on the Update flake.lock PR only, when a job fails, comment on the PR
+#   and mention tomrfitz. The bot app triggers these runs, so GitHub's own
+#   failure mail goes nowhere, and the watchdog only fires after 10 days.
 on:
     push:
         branches: [main]
@@ -96,3 +99,24 @@ jobs:
                   GH_TOKEN: ${{ github.token }}
                   PR: ${{ github.event.pull_request.number }}
                   SHA: ${{ github.event.pull_request.head.sha }}
+
+    notify:
+        needs: [check, darwin, automerge]
+        # failure() is true when any needed job failed; a run cancelled by a
+        # newer push is not a failure and stays quiet.
+        if: >-
+            failure()
+            && github.event_name == 'pull_request'
+            && github.head_ref == 'update_flake_lock_action'
+            && github.event.pull_request.user.login == 'tomrfitz-lock-bump[bot]'
+        runs-on: ubuntu-latest
+        permissions:
+            pull-requests: write
+        steps:
+            - name: Mention tomrfitz on the failing lock bump
+              run: |
+                  gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "@tomrfitz Check failed on this lock bump, so it won't merge: $RUN_URL"
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  PR: ${{ github.event.pull_request.number }}
+                  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

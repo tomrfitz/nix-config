@@ -81,5 +81,6 @@ While the pipeline is off on purpose,
 land the fix on `main`, then close and reopen the PR.
 Re-running the failed check doesn't pick up the fix,
 because a re-run tests the same merge commit as the original run.
-Nothing reports a failing bump PR before the 10-day watchdog,
-so when a host lags `main`, check `gh pr list` and the PR's checks first.
+Check's `notify` job comments on a failing bump PR and mentions `@tomrfitz`
+(the bot triggers those runs, so GitHub's own failure mail reaches no one);
+when a host lags `main`, check `gh pr list` and the PR's checks first.
