@@ -4,8 +4,10 @@ name: Check
 # darwin: once check passes, build fortis's expensive, free derivations that
 #   cache.nixos.org lacks and push them to tomrfitz.cachix.org, so the Macs'
 #   switches download them instead of compiling (scripts/build-uncached.sh has
-#   the why of the allowlist). cachix-action's default daemon mode pushes only
-#   what the job builds, never what it substitutes. A run where nothing
+#   the why of the allowlist, and of its unfree guard, which fails this job
+#   before building if anything it would build is unfree). cachix-action's
+#   default daemon mode pushes only what the job builds, never what it
+#   substitutes. A run where nothing
 #   allowlisted changed finds it all cached and stops after evaluation; the
 #   first cold run (2026-10-23) built 606 derivations in 19 min and grew /nix to
 #   6.9 GiB of the runner's 96 GiB free.
@@ -72,7 +74,7 @@ jobs:
             # What the Macs compile today, all free software; keep it to names
             # whose licence is known, since anything matched goes public.
             - name: Build uncached allowlisted derivations
-              run: ./scripts/build-uncached.sh .#darwinConfigurations.fortis.system 'paneru|sgram-tui|emacs-|package-build-|tesseract-|aspell-'
+              run: ./scripts/build-uncached.sh .#darwinConfigurations.fortis 'paneru|sgram-tui|emacs-|package-build-|tesseract-|aspell-'
 
             - name: Disk after
               if: always()

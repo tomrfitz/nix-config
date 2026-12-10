@@ -424,14 +424,16 @@ the standalone home-manager CLI dropped; niri went home-manager native.
 
 ## Cachix push hardening (2026-12-02)
 
-- [ ] `scripts/build-uncached.sh` filters only the names of the top-level
+- [x] `scripts/build-uncached.sh` filtered only the names of the top-level
       derivations it builds, so uncached dependencies of an allowlisted
-      derivation reach the public cache whatever their name or licence.
-      Add a check that refuses to push any path whose derivation is unfree
-      (`meta.unfree`): build with unfree evaluation disallowed (nixpkgs' default
-      `allowUnfree = false`, so an unfree dependency fails the build instead of
-      being pushed), or walk the closure's derivers with `nix derivation show`
-      and fail the job before cachix-action's post step pushes.
+      derivation reached the public cache whatever their name or licence.
+      Done 2026-12-10: before building,
+      the script dry-runs the selection and fails the job, with nothing built,
+      if any derivation it would build is unfree.
+      The unfree names come from re-evaluating the configuration with
+      `allowUnfree = false` and a tracing `allowUnfreePredicate` (a .drv carries
+      no licence); the guard also fails if that evaluation reaches a different
+      system derivation.
 - [ ] After the user sets the `cachix` environment secret,
       delete the repo-level `CACHIX` secret
       and confirm a main push run still pushes.

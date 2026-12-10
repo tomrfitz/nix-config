@@ -25,6 +25,10 @@ The schedule is in the root `AGENTS.md` (Automation).
   Only allowlisted, free derivations get built:
   unfree vendor repackages must stay out of a public cache,
   and caching a download saves the Mac nothing.
+  The script's unfree guard fails the darwin job, before building,
+  when anything an allowlisted build would produce is unfree
+  (the error names it; narrow the allowlist),
+  or when evaluating with `allowUnfree = false` changes the system derivation.
   A merge made with `GITHUB_TOKEN` starts no push run on main,
   which the PR's run already covered
 - `scripts/auto-update.sh` — trfwsl's pipeline
