@@ -288,7 +288,8 @@ Keep host files concise, idiomatic, portable, and composable:
 - **Don't switch the system yourself** — no `nh … switch`,
   `darwin-/nixos-rebuild switch` or `nr*` aliases;
   activating mutates the live system
-  (`.claude/hooks/block-rebuild.sh` enforces this for Claude Code).
+  (`.claude/hooks/block-rebuild.sh` enforces this for Claude Code;
+  after editing it, run `bash .claude/hooks/block-rebuild.test.sh`).
   Agents build (`just check`) and the user switches; sudo needs the user,
   so don't probe it with `sudo -n`
 - **Commit only when asked** — until then leave the working tree dirty;
