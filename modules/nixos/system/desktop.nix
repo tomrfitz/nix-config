@@ -109,7 +109,7 @@
   # same ESR.
   # REVISIT(upstream): drop this once nixpkgs' zotero leaves
   # firefox-esr-140-bin (Zotero 11, on ESR 153).
-  # ref: https://github.com/NixOS/nixpkgs/pull/572466; checked: 2026-11-19
+  # ref: https://github.com/NixOS/nixpkgs/pull/572466; checked: 2026-12-10
   nixpkgs.config.permittedInsecurePackages = [ "firefox-esr-140-bin-unwrapped-140.17.0esr" ];
 
   # ── Face authentication (howdy) ───────────────────────────────────────
@@ -140,7 +140,7 @@
   # nixpkgs#486044 (merged 2026-04-02) only covers FIDO/hidraw, not video4linux.
   # REVISIT(upstream): drop this once nixpkgs' polkit module opens the helper
   # to video4linux when howdy is on (open issue, no PR yet).
-  # ref: https://github.com/NixOS/nixpkgs/issues/483867; checked: 2026-11-19
+  # ref: https://github.com/NixOS/nixpkgs/issues/483867; checked: 2026-12-10
   systemd.services."polkit-agent-helper@".serviceConfig = {
     DeviceAllow = "char-video4linux rw";
     PrivateDevices = "no";
