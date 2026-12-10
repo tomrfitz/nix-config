@@ -532,8 +532,9 @@ in
   # a content change with that backup present failed the activation. The
   # nix-wrapped Zen on Linux reads the link fine.
   # REVISIT(upstream): link it on darwin too once the module writes profiles.ini
-  #   writable itself (open PR: https://github.com/0xc000022070/zen-browser-flake/pull/401).
-  #   ref: https://github.com/0xc000022070/zen-browser-flake/issues/285; checked: 2026-11-19
+  #   writable itself (open PR: https://github.com/0xc000022070/zen-browser-flake/pull/401),
+  #   or once a fortis test shows #429's [Install<hash>] pins stop the loop with the link.
+  #   ref: https://github.com/0xc000022070/zen-browser-flake/issues/285; checked: 2026-12-10
   home.file.${profilesIni}.enable = !pkgs.stdenv.hostPlatform.isDarwin;
   home.activation.zenProfilesIni = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin (
     lib.hm.dag.entryAfter [ "linkGeneration" ] ''
