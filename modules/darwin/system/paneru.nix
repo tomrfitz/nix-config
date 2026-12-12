@@ -17,6 +17,26 @@ in
     StandardErrorPath = lib.mkForce "${config.users.users.${user}.home}/Library/Logs/paneru.err.log";
   };
 
+  # Activation kills the Dock and, when paneru's agent changed, reloads paneru
+  # right after; paneru reads the Dock's position once at startup, caught it
+  # mid-restart on 2026-12-11 and tiled every window 76 px short. This agent
+  # runs at login and whenever paneru's does (the settings path in its
+  # command changes with paneru's plist) and restarts paneru once the Dock has
+  # settled. paneru itself stays the launchd Program: a shell wrapper breaks
+  # macOS Accessibility attribution (upstream nix/checks.nix).
+  # REVISIT(upstream): drop it once paneru re-reads the Dock on dock_did_restart;
+  # ref: https://github.com/karinushka/paneru; checked: 2026-12-11
+  launchd.user.agents.paneru-dock-settle.serviceConfig = {
+    ProgramArguments = [
+      "/bin/sh"
+      "-c"
+      "sleep 3; exec ${lib.getExe config.services.paneru.finalPackage} restart # ${config.services.paneru.settingsFile}"
+    ];
+    RunAtLoad = true;
+    StandardOutPath = "${config.users.users.${user}.home}/Library/Logs/paneru-dock-settle.log";
+    StandardErrorPath = "${config.users.users.${user}.home}/Library/Logs/paneru-dock-settle.log";
+  };
+
   services.paneru = {
     enable = true;
     settings = {
