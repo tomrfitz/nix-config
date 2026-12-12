@@ -285,6 +285,17 @@
         "type": "github"
       }
     },
+    "private": {
+      "locked": {
+        "path": "./private",
+        "type": "path"
+      },
+      "original": {
+        "path": "./private",
+        "type": "path"
+      },
+      "parent": []
+    },
     "rex": {
       "inputs": {
         "nixpkgs": [
@@ -313,6 +324,7 @@
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
         "paneru": "paneru",
+        "private": "private",
         "rex": "rex",
         "sops-nix": "sops-nix",
         "treefmt-nix": "treefmt-nix",

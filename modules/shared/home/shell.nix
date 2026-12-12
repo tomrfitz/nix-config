@@ -26,16 +26,20 @@
         # brew bundle keeps each cask's greedy flag, unlike brew upgrade
         # --greedy, and reads the Brewfile the switch just activated.
         upgradeApps = lib.optionalString pkgs.stdenv.hostPlatform.isDarwin " && brew bundle --file=/etc/homebrew/Brewfile --verbose";
+        # The private modules' checkout, when this machine has one, replaces
+        # the flake's empty stand-in (AGENTS.md § Private modules). Expanded
+        # when the alias runs.
+        private = ''$([[ -d ~/Projects/nix-private ]] && echo --override-input private "git+file://$HOME/Projects/nix-private")'';
       in
       {
         ls = "eza --group-directories-first --icons --hyperlink";
         ll = "eza -l --group-directories-first --icons --hyperlink --time-style=long-iso --git";
 
         # Rebuild shortcuts (nix rebuild switch/build)
-        nrs = "${nh} switch" + upgradeApps;
-        nrsr = "${nh} switch --refresh" + upgradeApps;
-        nrsl = "${nh} switch ~/nix-config" + upgradeApps;
-        nrb = "${nh} build";
+        nrs = "${nh} switch ${private}" + upgradeApps;
+        nrsr = "${nh} switch --refresh ${private}" + upgradeApps;
+        nrsl = "${nh} switch ~/nix-config ${private}" + upgradeApps;
+        nrb = "${nh} build ${private}";
 
         # 1Password CLI helpers
         oprun = "op run --";

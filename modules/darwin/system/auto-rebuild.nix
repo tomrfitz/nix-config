@@ -2,6 +2,7 @@
   pkgs,
   lib,
   hostName,
+  privateSource,
   ...
 }:
 let
@@ -10,10 +11,15 @@ let
   # (seen: trfmbp-2, the M1's old name) — so pass both explicitly (verified
   # against nh 4.3.2). --no-rom (--no-nom before nh 4.5): the progress display's
   # redraws filled 66 MB of log on lenis in two weeks.
+  #
+  # The private modules come from the store copy this generation was built
+  # from (AGENTS.md § Private modules), never the user-writable checkout: what
+  # root activates unattended is what the last interactive switch approved.
   run = pkgs.writeShellScript "auto-rebuild" ''
     echo "==> auto-rebuild $(date -Iseconds)"
     exec ${lib.getExe pkgs.nh} darwin switch --refresh --no-rom \
-      --bypass-root-check --hostname ${lib.escapeShellArg hostName}
+      --bypass-root-check --hostname ${lib.escapeShellArg hostName} \
+      --override-input private path:${privateSource}
   '';
 in
 {

@@ -56,6 +56,10 @@
       url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Modules kept out of this public repo. ./private is an empty stand-in, so
+    # CI and the other hosts never fetch anything private; see AGENTS.md
+    # § Private modules.
+    private.url = "path:./private";
   };
 
   outputs =
@@ -74,6 +78,7 @@
       nix-index-database,
       emacs-overlay,
       rex,
+      private,
     }:
     let
       inherit (nixpkgs) lib;
@@ -143,6 +148,9 @@
             hostName = name;
             inherit isWSL;
             inherit isDarwin;
+            # The private modules' source this generation was built from: the
+            # stand-in, or the checkout a rebuild overrode it with.
+            privateSource = "${private}";
           };
           sharedSystemModules = [
             ./modules/shared/system/nix.nix
@@ -197,6 +205,7 @@
           ./modules/shared/home
           ./modules/shared/home/desktop.nix
           ./modules/darwin/home
+          private.homeModules.default
         ];
       };
 

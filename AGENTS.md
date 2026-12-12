@@ -369,6 +369,27 @@ a Linux host that lists `modules/nixos/system/rex.nix` in `flake.nix` runs a
 server from Rex's flake.
 Enrolment, tags, clients and restarts: `modules/nixos/system/AGENTS.md`.
 
+### Private modules
+
+Some home-manager modules live in a private repo, not here.
+The flake's `private` input is `./private`, an empty stand-in,
+which the `mac` profile imports, so CI, `lenis`,
+`trfnix` and `trfwsl` evaluate without fetching anything private.
+A Mac with a checkout at `~/Projects/nix-private` builds with that instead:
+the `nr*` aliases and `just check`/`just eval` pass
+`--override-input private git+file://…` when the folder exists (tracked files
+only, so `git add` a new file first), and the override never reaches
+`flake.lock`.
+The 06:30 `auto-rebuild` daemon runs as root,
+so it never reads that user-writable checkout:
+it overrides with the store copy the current generation was built from
+(`privateSource`), and a change to the private modules takes effect at the next
+interactive switch.
+A rebuild without the override
+(a bare `darwin-rebuild`, or `nix build` by hand)
+drops those modules from the generation.
+What they hold, and their own rules, are in that repo's `AGENTS.md`.
+
 ## Theming
 
 - **Linux theming engine:** Noctalia — wallpaper-derived Material You colors,

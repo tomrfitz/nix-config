@@ -10,9 +10,13 @@ system := if os() == "macos" { "aarch64-darwin" } else { "x86_64-linux" }
 # renames on a network clash (seen: trfmbp-2, the M1's old name) — pass the flake host explicitly.
 nh_host := "-H " + host
 
+# The private modules' checkout, when this machine has one, replaces the
+# flake's empty stand-in (AGENTS.md § Private modules).
+private := `[ -d ~/Projects/nix-private ] && echo "--override-input private git+file://$HOME/Projects/nix-private" || true`
+
 # Build the system closure without activating (local working tree, keep-going)
 check:
-    nh {{ nh_cmd }} build . {{ nh_host }} --keep-going
+    nh {{ nh_cmd }} build . {{ nh_host }} --keep-going {{ private }}
 
 # Format all files (nix, toml, shell, json, md, yaml, justfile)
 fmt:
@@ -27,7 +31,7 @@ fmt-check:
 # Evaluate config (catches syntax/eval errors without building)
 [macos]
 eval:
-    nix eval .#darwinConfigurations.{{ host }}.system --raw
+    nix eval .#darwinConfigurations.{{ host }}.system --raw {{ private }}
 
 [linux]
 eval:
