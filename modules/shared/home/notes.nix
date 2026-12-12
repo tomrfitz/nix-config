@@ -14,11 +14,12 @@ let
 
   # Auto-commit, as obsidian-git did for the vault: commit whatever changed,
   # rebase onto what other writers (cloud agents) pushed, then push. It
-  # touches the network only after a fresh commit, so 1Password's Touch ID
-  # prompt for the SSH key comes only within one interval of editing; commits
-  # a declined push left behind go out with the next one. A conflicting
-  # rebase is aborted and left for a manual pull, so a later run never
-  # commits into a half-finished rebase. Unsigned, or each commit would
+  # touches the network only while local is ahead of the last-known remote
+  # (an offline check), so 1Password's Touch ID prompt for the SSH key comes
+  # only while there is something to send. A declined or failed push is
+  # retried every interval until it lands, not left for the next edit. A
+  # conflicting rebase is aborted and left for a manual pull, so a later run
+  # never commits into a half-finished rebase. Unsigned, or each commit would
   # prompt too.
   # Not services.git-sync: it fetches on every run, so it would prompt every
   # interval even when nothing changed.
@@ -30,14 +31,33 @@ let
     ];
     text = ''
       cd "${notesPath}"
-      [ -n "$(git status --porcelain)" ] || exit 0
-      git add --all
-      git -c commit.gpgsign=false commit --quiet \
-        --message "Auto-commit from ${hostName} at $(date '+%Y-%m-%dT%H:%M')"
+      committed=
+      if [ -n "$(git status --porcelain)" ]; then
+        git add --all
+        git -c commit.gpgsign=false commit --quiet \
+          --message "Auto-commit from ${hostName} at $(date '+%Y-%m-%dT%H:%M')"
+        committed=1
+      fi
+      # Offline: retry only while the branch the push updates is known and
+      # behind. A branch never pushed goes out only with a fresh commit, and
+      # a rebase conflict is not retried until HEAD moves (a new commit or a
+      # manual pull); a transport or auth failure is.
+      gitdir=$(git rev-parse --absolute-git-dir)
+      conflict="$gitdir/notes-sync-conflict"
+      if [ -z "$committed" ]; then
+        dest="refs/remotes/origin/$(git symbolic-ref --short HEAD)"
+        git rev-parse --quiet --verify "$dest" >/dev/null || exit 0
+        [ -n "$(git rev-list -n1 "$dest..HEAD")" ] || exit 0
+        [ "$(cat "$conflict" 2>/dev/null)" != "$(git rev-parse HEAD)" ] || exit 0
+      fi
       if ! git pull --quiet --rebase origin HEAD; then
-        git rebase --abort 2>/dev/null || true
+        if [ -d "$gitdir/rebase-merge" ] || [ -d "$gitdir/rebase-apply" ]; then
+          git rebase --abort
+          git rev-parse HEAD >"$conflict"
+        fi
         exit 1
       fi
+      rm -f "$conflict"
       git push --quiet origin HEAD
     '';
   };
