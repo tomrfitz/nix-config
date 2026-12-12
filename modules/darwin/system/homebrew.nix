@@ -83,6 +83,7 @@ in
       # Cask, not nixpkgs: the nix build trails by months and can't self-update.
       "chatgpt"
       "claude"
+      "google-gemini" # the Gemini Mac app; the `gemini` cask is MacPaw's cleaner
       # Microsoft AutoUpdate patches Office in place; a greedy upgrade would
       # reinstall the whole multi-GB .pkg for every version bump instead.
       {
