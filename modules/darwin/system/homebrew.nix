@@ -20,16 +20,15 @@ in
   # Homebrew itself, pinned by flake.lock: a fresh Mac gets it at the first
   # switch, and autoMigrate takes over an existing /opt/homebrew (it deletes
   # Homebrew's own git checkout and keeps what is installed). No taps are
-  # declared, so casks still come from Homebrew's API, refreshed by
-  # onActivation.autoUpdate below. Pinning homebrew/homebrew-core and
-  # homebrew/homebrew-cask as inputs would pin casks to the lock too, at the
-  # cost of fetching both large repos on every bump.
+  # declared, so casks come from Homebrew's API, which brew refreshes itself
+  # and onActivation.autoUpdate refreshes during the switch. Pinning
+  # homebrew/homebrew-core and homebrew/homebrew-cask as inputs (with
+  # mutableTaps off, which also disables brew's auto-update) would pin casks
+  # to the lock too, at the cost of fetching both large repos on every bump.
   nix-homebrew = {
     enable = true;
     inherit user;
     autoMigrate = true;
-    # No imperative `brew tap`; a tap goes into nix-homebrew.taps.
-    mutableTaps = false;
   };
 
   homebrew = {
