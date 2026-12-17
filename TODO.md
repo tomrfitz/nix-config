@@ -447,7 +447,6 @@ the standalone home-manager CLI dropped; niri went home-manager native.
 - [ ] `REVISIT(upstream): link Zen's profiles.ini on darwin again (drop home.file enable = !isDarwin and the zenProfilesIni activation in modules/shared/home/zen.nix) once zen-browser-flake pins the profile for the brew cask too; macOS Zen loops on "Changes not saved" with the read-only link. #401 (a writable copy) closed unmerged on 2026-12-08, superseded by #429 (merged 2026-12-08, closes #285), which keeps the read-only link and appends [Install<CityHash64 of Contents/MacOS>] Default=Profiles/<default> Locked=1 and Version=2. It does that only when the module supplies the signed darwin package; fortis uses the zen@twilight cask (package = null), so the pins are left out: on the 2026-12-15 lock (e249e87, past 054ea84) fortis's finalPackage evaluates to null and the live profiles.ini has no [Install] section. Exit paths: an upstream option to pin a given app path, or moving fortis to the flake's package (the user's call). ref: https://github.com/0xc000022070/zen-browser-flake/issues/285, https://github.com/0xc000022070/zen-browser-flake/pull/429; checked: 2026-12-17`
 - [ ] `REVISIT(upstream): drop tf/harper-filter-org-tables (the eglot-flymake-backend advice in config/emacs/init.el, Writing) once Harper's org parser lints table cells and list items as separate units, as its Markdown parser does. Today table rows parse as prose: padding trips Spaces, rule rows Dashes, and the rows merge into one LongSentences lint, under which harper-ls drops the real lints in cells; an unpunctuated list merges the same way, and the advice leaves lists alone. Still unhandled in v3.4.0 (2026-12-08, latest) and on master, where org_mode.rs last changed 2026-02-05; no issue filed, and filing one, or the parser PR, is the exit path. ref: https://github.com/Automattic/harper/blob/master/harper-core/src/parsers/org_mode.rs; checked: 2026-12-17`
 - [ ] `REVISIT(upstream): drop the firefox-esr-140-bin-unwrapped permittedInsecurePackages entry in modules/nixos/system/desktop.nix once nixpkgs' zotero no longer uses firefox-esr-140-bin. Zotero 10.x stays on ESR 140 (EOL 2026-10-13; nixpkgs marked it insecure on 2026-10-15, so every trfnix eval failed from the 2026-10-18 pipeline run on); Zotero's main branch is on ESR 153.9.0 for the unreleased Zotero 11. nixpkgs-unstable (0826434) is at 10.0.10, on ESR 140.17.0, so the pinned name still matches. ref: https://github.com/NixOS/nixpkgs/pull/572466; checked: 2026-12-17`
-- [ ] `REVISIT(upstream): on fortis, tick Tailscale's "Launch Tailscale at Login" and delete the hand-added Tailscale entry under System Settings → General → Login Items. 1.104.5 read the never-registered helper's SMAppService status as notFound, treated it as fatal and never called register, so the checkbox could not be ticked; the hand-added entry is the workaround. Stable 1.106.3 (2026-12-02) lists "An issue with the Launch Tailscale at login setting that could prevent the app from starting properly is resolved", and fortis runs 1.106.6. Exit test on fortis: tick the checkbox; if macOS then lists Tailscale's own helper (sfltool dumpbtm), delete the hand-added entry and this item. The upstream issue is still open (last activity 2026-11-16). ref: https://github.com/tailscale/tailscale/issues/18042, https://tailscale.com/changelog; checked: 2026-12-17`
 
 ## Deferred (trigger → action)
 
@@ -884,8 +883,15 @@ Login items are set in System Settings, not nix
 Ghostty, BatFi, Stats, Mullvad, Google Drive, ActivityWatch, LookAway, Shottr,
 Pika, KeyClu, Macs Fan Control, LinearMouse, Hand Mirror, Handy,
 and Tot until it goes.
-Post-bootstrap manual steps: `xcodes install --latest`, Apple ID, 1Password,
-iCloud.
+Tailscale starts through its own "Launch Tailscale at Login"
+(fixed in 1.106.3, decided 2026-12-17), not a hand-added entry.
+
+- [ ] On fortis: tick Tailscale's "Launch Tailscale at Login",
+      delete the hand-added Tailscale entry under System Settings → General →
+      Login Items, and check that `sfltool dumpbtm` lists Tailscale's own
+      helper.
+      Post-bootstrap manual steps: `xcodes install --latest`, Apple ID,
+      1Password, iCloud.
 
 ## Evidence and decisions of record (folded from the audit docs, 2026-09-01)
 
