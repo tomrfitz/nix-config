@@ -68,6 +68,8 @@ in
 {
   programs.zen-browser = {
     enable = true;
+    # The cask, not the flake's signed package: that lands in ~/Applications,
+    # and 1Password connects only to browsers in /Applications.
     package = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin null;
     # The policies are live on darwin too: home-manager writes them to macOS
     # defaults (EnterprisePoliciesEnabled) even with package = null. Switches
