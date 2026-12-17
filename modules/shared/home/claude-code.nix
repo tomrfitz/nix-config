@@ -22,7 +22,8 @@ in
     context = ../../../config/agents.md;
     # XDG rather than ~/.claude. Off the legacy default, home-manager exports
     # CLAUDE_CONFIG_DIR to shells; GUI apps (the desktop app's Code tab, Zed,
-    # Emacs) get it from launchd, in modules/darwin/system/settings.nix.
+    # Emacs) get it from launchd, in modules/darwin/system/settings.nix; the
+    # Emacs daemon also from its own agent (emacs.nix).
     configDir = "${config.xdg.configHome}/claude";
     # Servers declared in programs.mcp (zotero.nix) reach Claude Code through
     # the generated `hm` plugin, as mcp__plugin_hm_<server>__<tool>.

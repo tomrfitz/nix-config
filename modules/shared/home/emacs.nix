@@ -174,10 +174,12 @@ in
   # so the theme matches the GUI's. Emacs reads it from the daemon's own
   # environment, never the client's (src/term.c), and a terminal whose
   # terminfo entry lacks Tc or RGB (Rex's xterm-256color) otherwise gets 256
-  # colours.
+  # colours. CLAUDE_CONFIG_DIR is set here too: the daemon starts at login,
+  # before activation's launchctl setenv (settings.nix) has run since a reboot.
   launchd.agents.emacs.config.EnvironmentVariables = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
     TERMINFO = "${config.xdg.dataHome}/terminfo";
     COLORTERM = "truecolor";
+    CLAUDE_CONFIG_DIR = config.programs.claude-code.configDir;
   };
   systemd.user.services.emacs.Service.Environment = lib.mkIf (!pkgs.stdenv.hostPlatform.isDarwin) [
     "COLORTERM=truecolor"
