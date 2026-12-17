@@ -89,36 +89,14 @@ in
   # config directory (claude-code.nix) has to reach the desktop app's Code tab
   # and the editors' ACP agents too, or they fall back to ~/.claude.
   # PATH gives GUI apps that shell out to nix-installed tools the shells'
-  # profiles instead of launchd's /usr/bin:/bin:/usr/sbin:/sbin. No shell
-  # runs the agent's arguments, so systemPath's $HOME and $USER are expanded
-  # here.
-  # An agent instead of launchd.user.envVariables: nix-darwin ran that
-  # option's setenv as `sudo --user=` without `launchctl asuser`, which
-  # from the auto-rebuild daemon targets the system domain, so SIP failed
-  # activation there (exit 150). nix-darwin loads agents through asuser, and
-  # the agent also sets the variables again at each login, which the option
-  # (activation only) does not.
-  # REVISIT(upstream): nix-darwin 37f446a (2026-12-12, in the lock) now runs
-  # the option's setenv through `launchctl asuser`. Going back is a choice:
-  # it needs a fortis test from the 06:30 daemon and gives up the at-login set.
-  # ref: https://github.com/nix-darwin/nix-darwin/commit/37f446a4fc; checked: 2026-12-17
-  launchd.user.agents.user-env.serviceConfig = {
-    ProgramArguments = [
-      "/bin/launchctl"
-      "setenv"
-    ]
-    ++ lib.concatLists (
-      lib.mapAttrsToList
-        (name: value: [
-          name
-          value
-        ])
-        {
-          CLAUDE_CONFIG_DIR = config.home-manager.users.${user}.programs.claude-code.configDir;
-          PATH = lib.replaceStrings [ "$HOME" "$USER" ] [ homeDirectory user ] config.environment.systemPath;
-        }
-    );
-    RunAtLoad = true;
+  # profiles instead of launchd's /usr/bin:/bin:/usr/sbin:/sbin. nix-darwin
+  # single-quotes the values, so systemPath's $HOME and $USER are expanded
+  # here. Activation sets them (through `launchctl asuser` since nix-darwin
+  # 37f446a, so the root auto-rebuild daemon can too); after a reboot they are
+  # back at the next switch.
+  launchd.user.envVariables = {
+    CLAUDE_CONFIG_DIR = config.home-manager.users.${user}.programs.claude-code.configDir;
+    PATH = lib.replaceStrings [ "$HOME" "$USER" ] [ homeDirectory user ] config.environment.systemPath;
   };
 
   system.defaults = {
