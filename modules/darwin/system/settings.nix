@@ -92,14 +92,16 @@ in
   # profiles instead of launchd's /usr/bin:/bin:/usr/sbin:/sbin. No shell
   # runs the agent's arguments, so systemPath's $HOME and $USER are expanded
   # here.
-  # An agent instead of launchd.user.envVariables: nix-darwin runs that
+  # An agent instead of launchd.user.envVariables: nix-darwin ran that
   # option's setenv as `sudo --user=` without `launchctl asuser`, which
-  # from the auto-rebuild daemon targets the system domain, so SIP fails
+  # from the auto-rebuild daemon targets the system domain, so SIP failed
   # activation there (exit 150). nix-darwin loads agents through asuser, and
-  # the agent also sets the variables again at each login.
-  # REVISIT(upstream): go back to launchd.user.envVariables once nix-darwin
-  # prefixes its setenv with `launchctl asuser`. No issue filed.
-  # ref: https://github.com/nix-darwin/nix-darwin/blob/master/modules/system/launchd.nix; checked: 2026-12-10
+  # the agent also sets the variables again at each login, which the option
+  # (activation only) does not.
+  # REVISIT(upstream): nix-darwin 37f446a (2026-12-12, in the lock) now runs
+  # the option's setenv through `launchctl asuser`. Going back is a choice:
+  # it needs a fortis test from the 06:30 daemon and gives up the at-login set.
+  # ref: https://github.com/nix-darwin/nix-darwin/commit/37f446a4fc; checked: 2026-12-17
   launchd.user.agents.user-env.serviceConfig = {
     ProgramArguments = [
       "/bin/launchctl"

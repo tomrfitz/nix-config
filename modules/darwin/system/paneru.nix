@@ -25,7 +25,7 @@ in
   # settled. paneru itself stays the launchd Program: a shell wrapper breaks
   # macOS Accessibility attribution (upstream nix/checks.nix).
   # REVISIT(upstream): drop it once paneru re-reads the Dock on dock_did_restart;
-  # ref: https://github.com/karinushka/paneru; checked: 2026-12-11
+  # ref: https://github.com/karinushka/paneru; checked: 2026-12-17
   launchd.user.agents.paneru-dock-settle.serviceConfig = {
     ProgramArguments = [
       "/bin/sh"

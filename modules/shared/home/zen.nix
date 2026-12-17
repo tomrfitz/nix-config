@@ -460,10 +460,12 @@ in
   # a regular file in HM's way: every activation moved it to a .hm-backup, and
   # a content change with that backup present failed the activation. The
   # nix-wrapped Zen on Linux reads the link fine.
-  # REVISIT(upstream): link it on darwin too once the module writes profiles.ini
-  #   writable itself (open PR: https://github.com/0xc000022070/zen-browser-flake/pull/401),
-  #   or once a fortis test shows #429's [Install<hash>] pins stop the loop with the link.
-  #   ref: https://github.com/0xc000022070/zen-browser-flake/issues/285; checked: 2026-12-10
+  # REVISIT(upstream): link it on darwin too once the module pins the profile
+  #   for the cask's app path as well. Its fix (#429) keeps the link read-only
+  #   and adds [Install<hash>] pins only when it supplies the signed package;
+  #   with package = null they are left out.
+  #   ref: https://github.com/0xc000022070/zen-browser-flake/issues/285,
+  #   https://github.com/0xc000022070/zen-browser-flake/pull/429; checked: 2026-12-17
   home.file.${profilesIni}.enable = !pkgs.stdenv.hostPlatform.isDarwin;
   home.activation.zenProfilesIni = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin (
     lib.hm.dag.entryAfter [ "linkGeneration" ] ''
