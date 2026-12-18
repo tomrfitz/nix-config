@@ -44,6 +44,13 @@ unlocked lenis).
       and uncomment it in `homebrew.nix`.
 - [ ] fortis has the whole profile since 2026-11-10:
       check that paneru got its Accessibility grant.
+- [ ] fortis: remove `/opt/homebrew/Library/Taps`
+      (`rm`, no sudo: the folder is the user's).
+      It still links to the store's empty `taps-env` from
+      when `mutableTaps` was off
+      (until 58fa34e),
+      which only old generations keep alive: after a GC it dangles,
+      and `brew tap` can't write into the store.
 - [ ] Leftovers of the removed casks on lenis (swept 2026-11-10).
       A cask's removal deletes files but can leave services running from them:
       Karabiner's kept trying to open `Karabiner-Core-Service.app`,
@@ -55,7 +62,8 @@ unlocked lenis).
       the empty `Tailscale.app` and `SF Symbols.app` shells in `/Applications`
       (a login item opens the first and fails at each login),
       `/Library/Application Support/org.pqrs`
-      and dangling links in `/usr/local/bin`.
+      and the dangling `/usr/local/bin/lab`
+      (into the old `~/Developer`; the only one left, checked 2026-12-18).
       Needing System Settings: Karabiner's driver extension,
       the Tailscale app's network extension and VPN entry (listed, not running).
       Left alone: Microsoft's licensing helper
