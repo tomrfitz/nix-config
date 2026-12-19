@@ -16,20 +16,26 @@
   ...
 }:
 let
-  # Its default is $SHELL, zsh here (config/agents.md, Tools).
-  shellPath = "/run/current-system/sw/bin/bash";
+  settings = {
+    # Its default is $SHELL, zsh here (config/agents.md, Tools).
+    shellPath = "/run/current-system/sw/bin/bash";
+    # Inline (its default, pinned), so the terminal keeps the scrollback.
+    "tui.screen" = "inline";
+  };
   yq = lib.getExe pkgs.yq-go;
 in
 lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
   home.packages = [ pkgs.omp ];
 
-  # config.yml is omp's own, so activation sets only this key, keeping comments.
-  home.activation.ompShell = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+  # config.yml is omp's own, so activation sets only these keys, keeping comments.
+  home.activation.ompSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     f=${config.home.homeDirectory}/.omp/agent/config.yml
-    if [ "$(${yq} '.shellPath' "$f" 2>/dev/null)" != ${shellPath} ]; then
-      [ -e "$f" ] || run install -D -m 600 /dev/null "$f"
-      run ${yq} -i '.shellPath = "${shellPath}"' "$f"
-    fi
+    [ -e "$f" ] || run install -D -m 600 /dev/null "$f"
+    ${lib.concatMapAttrsStringSep "\n" (key: value: ''
+      if [ "$(${yq} '.${key}' "$f" 2>/dev/null)" != ${lib.escapeShellArg value} ]; then
+        run ${yq} -i '.${key} = "${value}"' "$f"
+      fi
+    '') settings}
   '';
 
   home.file = {

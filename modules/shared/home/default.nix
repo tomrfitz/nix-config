@@ -155,6 +155,8 @@
     # Global and project AGENTS.md together pass Codex's 32 KiB default, which
     # truncates them.
     settings.project_doc_max_bytes = 65536;
+    # Inline, so the terminal keeps the scrollback (and rex capture reads it).
+    settings.tui.alternate_screen = "never";
   };
   # Antigravity CLI (`agy`), Google's terminal agent on the AI Pro plan; run
   # `agy` once to log in. Not XDG: its config, rules and login live under
@@ -163,6 +165,11 @@
   programs.antigravity-cli = {
     enable = true;
     context.AGENTS = ../../../config/agents.md;
+    # settings.json stays writable (agy records trusted workspaces there), so
+    # activation merges only the declared keys in.
+    mutableSettings = true;
+    # Inline (its default, pinned), so the terminal keeps the scrollback.
+    settings.altScreenMode = "never";
   };
 
   # Skills for every project, in the Agent Skills user directory that omp and pi
