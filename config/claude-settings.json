@@ -186,7 +186,7 @@
       "effortLevel": "high"
     }
   },
-  "tui": "fullscreen",
+  "tui": "default",
   "skipWorkflowUsageWarning": true,
   "theme": "auto",
   "remoteControlAtStartup": true,
