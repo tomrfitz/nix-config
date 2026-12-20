@@ -56,6 +56,15 @@
       url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Hermes Agent, on fortis (modules/shared/home/hermes.nix). Following our
+    # nixpkgs shares Python and the toolchain its venv references with the
+    # rest of the system: 1.1 GiB net instead of 2.7. home-manager is only for
+    # upstream's checks.
+    hermes-agent = {
+      url = "github:NousResearch/hermes-agent";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
     # Modules kept out of this public repo. ./private is an empty stand-in, so
     # CI and the other hosts never fetch anything private; see AGENTS.md
     # § Private modules.
@@ -78,6 +87,7 @@
       nix-index-database,
       emacs-overlay,
       rex,
+      hermes-agent,
       private,
     }:
     let
@@ -206,6 +216,8 @@
           ./modules/shared/home/desktop.nix
           ./modules/darwin/home
           private.homeModules.default
+          hermes-agent.homeManagerModules.default
+          ./modules/shared/home/hermes.nix
         ];
       };
 

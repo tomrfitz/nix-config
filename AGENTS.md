@@ -183,7 +183,9 @@ Keep host files concise, idiomatic, portable, and composable:
   wiring in `modules/shared/home/claude-code.nix`
 - Other agent harnesses: pi in `modules/shared/home/pi.nix`
   (with `pi-resources/`),
-  omp in `omp.nix`; the Anthropic API key pi and omp read
+  omp in `omp.nix`, Hermes on `fortis` in `hermes.nix`
+  (upstream's home-manager module, listed in `flake.nix`'s `mac` profile);
+  the Anthropic API key pi and omp read, and Hermes through its `key_cmd`
   (Max's monthly API credits; 1Password, never exported)
   in `anthropic-api-key.nix`
 - Agents' shell (nixpkgs' bash, from the system profile):

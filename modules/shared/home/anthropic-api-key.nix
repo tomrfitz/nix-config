@@ -1,7 +1,7 @@
 # The Anthropic API key, for agent harnesses that call the Claude API directly
-# (pi.nix, omp.nix). Max includes monthly Claude API credits, paid into the
-# Console org linked to the plan; they cover the API and the Agent SDK, not
-# Claude Code sessions or extra usage:
+# (pi.nix, omp.nix, and Hermes' key_cmd: hermes.nix). Max includes monthly
+# Claude API credits, paid into the Console org linked to the plan; they cover
+# the API and the Agent SDK, not Claude Code sessions or extra usage:
 # https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers
 #
 # The key lives only in 1Password. Each harness runs `anthropic-api-key` from

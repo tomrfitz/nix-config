@@ -460,6 +460,7 @@ the standalone home-manager CLI dropped; niri went home-manager native.
 - [ ] `REVISIT(upstream): link Zen's profiles.ini on darwin again (drop home.file enable = !isDarwin and the zenProfilesIni activation in modules/shared/home/zen.nix) once zen-browser-flake pins the profile for the brew cask too; macOS Zen loops on "Changes not saved" with the read-only link. #401 (a writable copy) closed unmerged on 2026-12-08, superseded by #429 (merged 2026-12-08, closes #285), which keeps the read-only link and appends [Install<CityHash64 of Contents/MacOS>] Default=Profiles/<default> Locked=1 and Version=2. It does that only when the module supplies the signed darwin package; fortis uses the zen@twilight cask (package = null), so the pins are left out: on the 2026-12-15 lock (e249e87, past 054ea84) fortis's finalPackage evaluates to null and the live profiles.ini has no [Install] section. Moving fortis to the flake's package is ruled out (2026-12-17): it lands in ~/Applications/Home Manager Apps, and 1Password connects only to a browser signed and installed in /Applications (support.1password.com/additional-browsers; its logs verify Zen by the path /Applications/Twilight.app). The exit path is an upstream option to pin a given app path. ref: https://github.com/0xc000022070/zen-browser-flake/issues/285, https://github.com/0xc000022070/zen-browser-flake/pull/429; checked: 2026-12-17`
 - [ ] `REVISIT(upstream): drop tf/harper-filter-org-tables (the eglot-flymake-backend advice in config/emacs/init.el, Writing) once Harper's org parser lints table cells and list items as separate units, as its Markdown parser does. Today table rows parse as prose: padding trips Spaces, rule rows Dashes, and the rows merge into one LongSentences lint, under which harper-ls drops the real lints in cells; an unpunctuated list merges the same way, and the advice leaves lists alone. Still unhandled in v3.4.0 (2026-12-08, latest) and on master, where org_mode.rs last changed 2026-02-05; no issue filed, and filing one, or the parser PR, is the exit path. ref: https://github.com/Automattic/harper/blob/master/harper-core/src/parsers/org_mode.rs; checked: 2026-12-17`
 - [ ] `REVISIT(upstream): drop the firefox-esr-140-bin-unwrapped permittedInsecurePackages entry in modules/nixos/system/desktop.nix once nixpkgs' zotero no longer uses firefox-esr-140-bin. Zotero 10.x stays on ESR 140 (EOL 2026-10-13; nixpkgs marked it insecure on 2026-10-15, so every trfnix eval failed from the 2026-10-18 pipeline run on); Zotero's main branch is on ESR 153.9.0 for the unreleased Zotero 11. nixpkgs-unstable (0826434) is at 10.0.10, on ESR 140.17.0, so the pinned name still matches. ref: https://github.com/NixOS/nixpkgs/pull/572466; checked: 2026-12-17`
+- [ ] `REVISIT(upstream): drop the callPackage override in modules/shared/home/hermes.nix once hermes-agent drops the empty v11/links pnpm-store directory on darwin (issue 150713; without the fix the pnpm-deps fixed-output hash mismatches and the TUI, web and desktop frontends fail to build on aarch64-darwin). Removal check: just check passes on fortis without the override. ref: https://github.com/NousResearch/hermes-agent/pull/150967; checked: 2026-12-20`
 
 ## Deferred (trigger → action)
 
@@ -509,13 +510,12 @@ the standalone home-manager CLI dropped; niri went home-manager native.
   split the 200-line `shared/home/default.nix`,
   merge darwin git/zsh/topgrade into shared via `isDarwin`,
   colocate `config/` assets with their modules, devShell → `shell.nix`.
-- **When the agent harnesses are reviewed** → keep or cut pi and omp
-  (opencode was dropped on 2026-11-06, unused for months; Hermes on 2026-10-22,
-  never used; its input and package are in `9d3cf96`,
-  the parent of the removal `2c2a8cc`
-  (`flake.nix`, `packages.nix`),
-  the API-key wiring is in `~/Documents/notes/agent-harnesses.org`,
-  and upstream now ships a home-manager module).
+- **When the agent harnesses are reviewed** → keep or cut pi, omp and Hermes
+  (opencode was dropped on 2026-11-06, unused for months).
+  Hermes is back on fortis since 2026-12-20, CLI and desktop app only
+  (`hermes.nix`, through upstream's home-manager module),
+  to use the API credits, the ChatGPT plan and Google AI Pro side by side;
+  its provider steps are in `~/Documents/notes/agent-harnesses.org`.
   Since 2026-10-07 Max includes $200 a month of Claude API credits in the linked
   Console org (the API and the Agent SDK only, not Claude Code sessions or extra
   usage), so third-party harnesses have a sanctioned Anthropic path: pi and omp
@@ -523,11 +523,13 @@ the standalone home-manager CLI dropped; niri went home-manager native.
   `claude-bridge/*` models still draw plan limits. omp is on trial on the Mac
   since 2026-09-23 (`omp.nix`, ~1.1 GiB).
   Research: `~/Documents/notes/agent-harnesses.org`.
-  Retiring them all means pi.nix, omp.nix, `pi-resources/`, pilish in Emacs,
+  Retiring them all means pi.nix, omp.nix,
+  hermes.nix and the hermes-agent input, `pi-resources/`, pilish in Emacs,
   Zed's copilot agent server
   (plus github-copilot-cli and amp-acp, added in Zed's UI and never declared;
   Zed's own agent defaults also point at zed.dev/copilot/google models), `~/.pi`
-  (516 MB), `~/.omp`, and amp's unmanaged `~/.amp` and `~/.local/bin/amp`.
+  (516 MB),
+  `~/.omp`, `~/.hermes`, and amp's unmanaged `~/.amp` and `~/.local/bin/amp`.
 - **Only if the itch survives the structure wins** → the full `features/` layout
   rename (the `feature-colocation` branch + `stash@{0}` are the blueprint: flat
   `features/<name>/{default,home,darwin,nixos}.nix` + explicit `profiles/`;
