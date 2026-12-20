@@ -42,8 +42,13 @@ unlocked lenis).
       (lenis uses `Sarasa Term SC`, set by hand),
       install Mullvad from a network that resolves `cdn.mullvad.net`
       and uncomment it in `homebrew.nix`.
-- [ ] fortis has the whole profile since 2026-11-10:
-      check that paneru got its Accessibility grant.
+- [ ] fortis: each paneru update is a new binary to macOS,
+      so it asks for Accessibility again
+      (System & App Protection Override from 27.3)
+      and gets a new Live Activity entry.
+      After a switch that changes paneru, grant it,
+      remove the older paneru entries in System Settings
+      and turn its Live Activity switch off.
 - [ ] fortis: remove `/opt/homebrew/Library/Taps`
       (`rm`, no sudo: the folder is the user's).
       It still links to the store's empty `taps-env` from
