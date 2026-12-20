@@ -9,9 +9,13 @@
 # Providers are set up in Hermes, not here. The package is upstream's
 # `minimal` (its `all` extra already carries the Google and OpenAI clients)
 # plus the anthropic group, so adding any of the three needs no rebuild. For
-# Anthropic, a `providers:` entry's key_cmd runs `anthropic-api-key`
-# (anthropic-api-key.nix); never export ANTHROPIC_API_KEY. Steps:
-# ~/Documents/notes/agent-harnesses.org, Hermes Agent.
+# Anthropic, a named provider (`claude-credits`, api_mode anthropic_messages)
+# reads key_env CLAUDE_CREDITS_API_KEY, which Hermes fills at startup from its
+# own 1Password source (`secrets.onepassword.env`, an op:// reference). The
+# custom name keeps the built-in `anthropic` provider, and any Claude Code
+# started from Hermes' shells, from picking it up; never export
+# ANTHROPIC_API_KEY. Not key_cmd: `op` run from Hermes' processes can't reach
+# the 1Password app. Steps: ~/Documents/notes/agent-harnesses.org, Hermes Agent.
 {
   config,
   lib,
