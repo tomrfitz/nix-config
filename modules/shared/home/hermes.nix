@@ -16,6 +16,7 @@
   config,
   lib,
   pkgs,
+  hermesSource,
   ...
 }:
 let
@@ -30,6 +31,14 @@ in
     package = cfg.package.override (prev: {
       defaultDependencyGroups = [ ];
       extraDependencyGroups = [ "anthropic" ];
+      # packages.nix passes no version, so the install stamp says 0.0.0 and
+      # plugins gate on it (`google` needs >=0.23.6). Read it from the input's
+      # pyproject.toml so it moves with each lock bump.
+      # REVISIT(upstream): drop once packages.nix passes the release version;
+      # upstream stamps it only in CI and closed the PR unmerged; ref:
+      # https://github.com/NousResearch/hermes-agent/pull/147100; checked:
+      # 2026-12-20
+      version = (lib.importTOML "${hermesSource}/pyproject.toml").project.version;
       # On darwin, pnpm's clone probe leaves an empty v11/links in the shared
       # pnpm store, so its fixed-output hash differs from the pinned Linux one
       # and every frontend (TUI, web, desktop) fails to build. Upstream's fix

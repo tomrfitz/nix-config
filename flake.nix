@@ -161,6 +161,8 @@
             # The private modules' source this generation was built from: the
             # stand-in, or the checkout a rebuild overrode it with.
             privateSource = "${private}";
+            # hermes.nix reads the release version from it (its pyproject.toml).
+            hermesSource = "${hermes-agent}";
           };
           sharedSystemModules = [
             ./modules/shared/system/nix.nix
