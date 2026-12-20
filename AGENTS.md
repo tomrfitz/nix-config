@@ -185,9 +185,11 @@ Keep host files concise, idiomatic, portable, and composable:
   (with `pi-resources/`),
   omp in `omp.nix`, Hermes on `fortis` in `hermes.nix`
   (upstream's home-manager module, listed in `flake.nix`'s `mac` profile);
-  the Anthropic API key pi and omp read, and Hermes through its `key_cmd`
+  the Anthropic API key pi and omp read
   (Max's monthly API credits; 1Password, never exported)
-  in `anthropic-api-key.nix`
+  in `anthropic-api-key.nix`;
+  Hermes loads the same 1Password item through its own secrets source
+  (see `hermes.nix`'s header)
 - Agents' shell (nixpkgs' bash, from the system profile):
   `CLAUDE_CODE_SHELL` in `config/claude-settings.json`,
   `shellPath` in `pi.nix` and `omp.nix`
