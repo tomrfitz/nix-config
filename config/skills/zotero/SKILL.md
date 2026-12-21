@@ -64,6 +64,15 @@ Use `zotero-cli --json`:
 - `zotero-cli add doi <DOI> -c '<Parent/Child>' --create-collections --attach-mode none`,
   then `zotero-cli attach <KEY> --file <path> [--filename <name>]`.
 - `zotero-cli collections manage --item-keys <a,b> --add-to <KEY> --remove-from <KEY>`.
+- Field edits across many items: write them as JSONL
+  (`{"key": …, "fields": {"DOI": …, "extra": …}}`)
+  and run `python3 scripts/bulk-edit.py edits.jsonl`
+  (in this skill's folder),
+  which validates every line and prints the diff;
+  `--apply` writes and reads each field back,
+  so first check that `zotero_write_capabilities` reports local writes.
+  Never feed `zotero-cli` from a TSV through bash `read`: tab is IFS whitespace,
+  so empty columns collapse and later values land in the wrong fields.
 - If the wrapper isn't on PATH:
   `uvx --from 'zotero-mcp-server[pdf]@latest' zotero-cli`
   (what the wrapper in `zotero.nix` runs).
@@ -73,10 +82,13 @@ Use `zotero-cli --json`:
 
 Import gotchas:
 
-- `add bibtex` writes `Citation Key: <key>` into Extra,
+- `add doi` resolves CrossRef DOIs only; arXiv (DataCite) DOIs fail,
+  so add those by `add url https://arxiv.org/abs/<id>`.
+- `add bibtex` and `add csl-json` write `Citation Key: <key>` into Extra
+  (for CSL, a record's `id` when it looks like a citation key),
   which Better BibTeX treats as a pinned key:
-  clear it with `edit <KEY> --extra ""`.
-  It also drops `bookauthor`; set the creators with `edit --creators`.
+  remove that line and keep the rest of Extra, which can hold CSL notes.
+  `add bibtex` also drops `bookauthor`; set the creators with `edit --creators`.
 - CrossRef imports Wiley chapter DOIs as `document`,
   and its bookSections arrive without bookTitle or editors.
 - A type change keeps DOI, ISSN and `Issue:` lines in Extra,
@@ -87,6 +99,7 @@ Import gotchas:
   and Extra without the category; set them from the arXiv API
   (`export.arxiv.org/api/query?id_list=`, which answers 429 under bursts:
   retry after ~20 s).
+- `notes create` without `--title` prepends `<h1>CLI Note</h1>`.
 - Unpaywall's PDF for a published record can be the arXiv version;
   moving it to a preprint record keeps the DOI-based filename,
   so rename it from the parent's metadata.
