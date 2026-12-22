@@ -56,6 +56,12 @@ unlocked lenis).
       (until 58fa34e),
       which only old generations keep alive: after a GC it dangles,
       and `brew tap` can't write into the store.
+- [ ] lenis: once it has switched without `file-handlers.nix`,
+      remove `~/Applications/Rex Open.app` and `~/.local/state/rex-open.stamp`
+      (no sudo).
+      Ten types (`.bash`, `.conf`, `.diff` and others) still open with it,
+      and its script goes once GC drops the old generations;
+      with the app gone macOS should pick another handler.
 - [ ] Leftovers of the removed casks on lenis (swept 2026-11-10).
       A cask's removal deletes files but can leave services running from them:
       Karabiner's kept trying to open `Karabiner-Core-Service.app`,

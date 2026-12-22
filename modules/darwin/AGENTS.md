@@ -83,6 +83,11 @@ and `modules/darwin/home/headless.nix` in `flake.nix`:
   Documents-folder prompt and hung the switch for 13 hours (2026-11-11).
   Activation that runs unattended must stay out of `~/Documents`,
   `~/Desktop` and `~/Downloads`.
+- It leaves out `modules/darwin/home/file-handlers.nix`
+  and the Rex Open helper app that module points file types at:
+  nobody opens files on its screen, and `duti -s` hung there,
+  probably on macOS's prompt to confirm the change
+  (it blocked the 06:30 switch for 17 days, 2026-12).
 - A launchd agent locks the screen at login (`lock-at-login`).
 - Set by hand, since nix-darwin can't: Screen Sharing,
   Rex as a login item and Optimized Battery Charging off.

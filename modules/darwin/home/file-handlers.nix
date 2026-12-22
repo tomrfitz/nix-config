@@ -73,25 +73,37 @@ let
   handlers = lib.genAttrs (terminalTypes ++ guiTypes) (_: config.rexOpen.bundleId);
 
   duti = lib.getExe pkgs.duti;
+  timeout = lib.getExe' pkgs.coreutils "timeout";
   # duti's settings-file format: one `bundle-id .ext role` line per type.
   settings = pkgs.writeText "file-handlers.duti" (
     lib.concatLines (lib.mapAttrsToList (ext: id: "${id} .${ext} all") handlers)
   );
 in
 {
+  imports = [ ./rex-open.nix ];
+
   rexOpen.extensions = terminalTypes;
   rexOpen.guiExtensions = guiTypes;
 
   # Sets only the types whose handler differs, and logs each change. Not
   # `duti <file>`, which ignores failures. A failure warns rather than failing
   # the switch: an app may not be registered yet on a first activation.
+  # `duti -s` can hang, probably on macOS asking the user to confirm the
+  # change (lenis, 2026-12). The first timeout ends the loop, so an unattended
+  # switch loses 30 s, not 30 s per type.
   home.activation.fileHandlers = lib.hm.dag.entryAfter [ "copyApps" ] ''
     while read -r id ext role; do
       current=$(${duti} -x "$ext" 2>/dev/null | sed -n 3p) || true
       if [[ $current != "$id" ]]; then
         noteEcho "file handler: $ext ''${current:-none} -> $id"
-        run ${duti} -s "$id" "$ext" "$role" \
-          || warnEcho "duti could not make $id the handler for $ext"
+        rc=0
+        run ${timeout} 30 ${duti} -s "$id" "$ext" "$role" || rc=$?
+        if (( rc == 124 )); then
+          warnEcho "duti got no answer for $ext in 30 s; skipping the remaining file handlers"
+          break
+        elif (( rc != 0 )); then
+          warnEcho "duti could not make $id the handler for $ext"
+        fi
       fi
     done < ${settings}
   '';

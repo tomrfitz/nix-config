@@ -217,6 +217,7 @@
           ./modules/shared/home
           ./modules/shared/home/desktop.nix
           ./modules/darwin/home
+          ./modules/darwin/home/file-handlers.nix
           private.homeModules.default
           hermes-agent.homeManagerModules.default
           ./modules/shared/home/hermes.nix

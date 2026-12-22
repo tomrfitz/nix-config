@@ -26,7 +26,7 @@ every cask and App Store app, paneru and the desktop home modules.
 `lenis` is headless and holds as little as it can
 (see Charge limiters and headless Macs):
 in `flake.nix` it replaces the profile's modules with `batt.nix`,
-`headless.nix` and a home list without `desktop.nix`.
+`headless.nix` and a home list without `desktop.nix` or `file-handlers.nix`.
 Each Mac has one charge limiter (same section).
 `trfnix` is a real NixOS install useful for prototyping NixOS service configs
 (and the only host that exercises the Linux desktop modules);
