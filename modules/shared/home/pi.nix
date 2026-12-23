@@ -43,7 +43,7 @@ let
 
   settings = {
     defaultProvider = "anthropic";
-    defaultModel = "claude-opus-5-5";
+    defaultModel = "claude-opus-5-6";
     defaultThinkingLevel = "high";
     enableInstallTelemetry = false;
     # Its default is /bin/bash, macOS's 3.2 (config/agents.md, Tools).
@@ -54,11 +54,11 @@ let
     # Cheaper models for the roles that read a lot and decide little.
     subagents.agentOverrides = {
       researcher = {
-        model = "anthropic/claude-sonnet-5-5";
+        model = "anthropic/claude-sonnet-5-6";
         thinking = "medium";
       };
       reviewer = {
-        model = "anthropic/claude-sonnet-5-5";
+        model = "anthropic/claude-sonnet-5-6";
         thinking = "medium";
       };
       scout = {
@@ -74,6 +74,71 @@ let
     type = "api_key";
     key = "!${config.home.profileDirectory}/bin/anthropic-api-key";
   };
+
+  # The 5.6 models, as pi.dev's catalog lists them. pi 1.10 bundles neither, and fetches
+  # that catalog only after an interactive start: before then the default model silently
+  # falls back to Opus 5.5 and the subagents fail with "Unknown subagent model". `compat`
+  # is what makes pi send `drop_block`, so a changed prompt or tool list isn't a 400.
+  # REVISIT(upstream): drop once nixpkgs has pi >= 1.11.0, which bundles both; ref:
+  # https://www.npmjs.com/package/@earendil-works/pi-ai/v/1.11.0; checked: 2026-12-22
+  claude56 = id: name: cost: {
+    inherit id name cost;
+    api = "anthropic-messages";
+    reasoning = true;
+    input = [
+      "text"
+      "image"
+    ];
+    contextWindow = 1000000;
+    maxTokens = 128000;
+    thinkingLevelMap = {
+      off = null;
+      minimal = null;
+      low = "low";
+      medium = "medium";
+      high = "high";
+      xhigh = "xhigh";
+      max = "max";
+    };
+    compat = {
+      forceAdaptiveThinking = true;
+      supportsTemperature = false;
+      supportsMidConvoEffort = true;
+      supportsMidConvoSystemMessages = true;
+      supportsMidConvoToolChanges = true;
+      supportsStrictTools = true;
+    };
+    promptCache = {
+      short = 300;
+      long = 3600;
+    };
+    inputLimits = {
+      maxRequestBytes = 33554432;
+      images = {
+        maxPerRequest = 600;
+        resize = {
+          maxWidth = 2000;
+          maxHeight = 2000;
+          maxBytes = 4718592;
+          jpegQuality = 80;
+        };
+      };
+    };
+  };
+  claude56Models = [
+    (claude56 "claude-opus-5-6" "Claude Opus 5.6" {
+      input = 4;
+      output = 20;
+      cacheRead = 0.2;
+      cacheWrite = 5;
+    })
+    (claude56 "claude-sonnet-5-6" "Claude Sonnet 5.6" {
+      input = 2;
+      output = 10;
+      cacheRead = 0.1;
+      cacheWrite = 2.5;
+    })
+  ];
 
   # Deep-merge `attrs` into ~/.pi/agent/<name>; write only on a change, mode 600 (auth.json
   # holds the other providers' logins).
@@ -105,6 +170,9 @@ in
   programs.pi-coding-agent = {
     enable = true;
     context = ../../../config/agents.md;
+    models = lib.mkIf (lib.versionOlder pkgs.pi-coding-agent.version "1.11.0") {
+      providers.anthropic.models = claude56Models;
+    };
     extraPackages = [ pkgs.nodejs ]; # `pi install npm:` needs npm on pi's PATH
   };
 

@@ -142,7 +142,7 @@
       # macOS keychain. Never ANTHROPIC_API_KEY: the Claude Agent above would pick
       # it up and leave the plan. Zed lists the models from the API, so new IDs
       # need no available_models entry. Each task gets the model pi uses for the
-      # same role (pi.nix).
+      # same role (pi.nix), except the inline assistant.
       agent =
         let
           claude =
@@ -156,18 +156,25 @@
         {
           default_width = 400.0;
           tool_permissions.default = "allow";
-          default_model = claude "claude-opus-5-5" {
+          default_model = claude "claude-opus-5-6" {
             enable_thinking = true;
             effort = "high";
           };
-          subagent_model = claude "claude-sonnet-5-5" { };
+          # 5.6 always thinks; saying so makes Zed send drop_block, so a changed prompt
+          # or tool list mid-run isn't a 400.
+          subagent_model = claude "claude-sonnet-5-6" { enable_thinking = true; };
+          # Not 5.6: Zed 1.33 forces a tool call here, which 5.6 answers with a 400.
+          # REVISIT(upstream): move to Sonnet 5.6 once Zed's supports_forced_tool_use
+          # excludes it; ref:
+          # https://github.com/zed-industries/zed/blob/main/crates/anthropic/src/anthropic.rs;
+          # checked: 2026-12-22
           inline_assistant_model = claude "claude-sonnet-5-5" { effort = "medium"; };
           commit_message_model = claude "claude-haiku-5-5" { };
           thread_summary_model = claude "claude-haiku-5-5" { };
           favorite_models = map (m: claude m { }) [
             "claude-fable-5-1"
-            "claude-opus-5-5"
-            "claude-sonnet-5-5"
+            "claude-opus-5-6"
+            "claude-sonnet-5-6"
             "claude-haiku-5-5"
           ];
           use_modifier_to_send = false;
