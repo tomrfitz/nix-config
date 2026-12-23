@@ -575,9 +575,9 @@ the standalone home-manager CLI dropped; niri went home-manager native.
 - **When a new Claude model lands** → re-run the prompt audit
   (`/claude-api prompt-audit`)
   over `config/agents.md`, AGENTS.md, `.claude/`,
-  `config/skills/` and `pi-resources/`, diffing against the 2026-09-23 baseline
-  (Opus 5.5, fixes 66f02b8..cd1df0f):
-  no model-era idioms then, mostly factual drift.
+  `config/skills/` and `pi-resources/`, diffing against the 2026-12-23 baseline
+  (Opus 5.6 and Sonnet 5.6, audited at b1c0cb3):
+  two rules in `config/agents.md` narrowed, nothing else new for those models.
   Kept on purpose: the no-`head`/`tail` truncation rule
   (often broken, still wanted),
   the guardrail prose (pi reads AGENTS.md without the hook).
@@ -627,12 +627,14 @@ the standalone home-manager CLI dropped; niri went home-manager native.
   and that they finished:
   after a complete activation `readlink -f /nix/var/nix/profiles/system` equals
   `readlink /run/current-system`.
-  If the trfwsl pipeline is quiet
-  (the Auto-update watchdog workflow fails after 48 h without a `flake.lock`
-  push), the PC is off or trfwsl's network is down (DNS failed on every run from
-  2026-09-16 to 09-25, and the failure mail can't send then either);
+  If the trfwsl pipeline is quiet, the PC is off or trfwsl's network is down
+  (DNS failed on every run from 2026-09-16 to 09-25,
+  and the failure mail can't send then either);
   `journalctl -u auto-update -o short-iso | grep '==>'` shows how far each run
   got.
+  The Auto-update watchdog workflow doesn't cover trfwsl:
+  it fails after 10 days without a `flake.lock` change on main,
+  when the bump workflow or its PRs are stuck.
 - Add nothing without a usage reason;
   the August audit showed 20%+ of the config was one-week experiments.
 - Read the `nh` diff before activating:

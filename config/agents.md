@@ -201,7 +201,8 @@ Its WSL guest, trfwsl, is NixOS-WSL and counts as a nix host.
 - Check primary sources first
   (official docs, and the source when docs are thin or disagree);
   save significant research findings for future reference
-- For tooling and config choices, survey what the strongest practitioners do
+- For tooling and config choices with lasting consequences,
+  survey what the strongest practitioners do
   (the tool's authors and maintainers, well-maintained configs)
   and cite them, rather than reasoning from first principles alone.
   Popularity finds candidates; it doesn't rank them.
@@ -225,8 +226,9 @@ Its WSL guest, trfwsl, is NixOS-WSL and counts as a nix host.
 
 ## Communication
 
-- When multiple valid approaches exist,
-  present tradeoffs rather than choosing silently
+- When valid approaches differ in a way that matters,
+  say which you chose and the tradeoff.
+  Ask first only when the decision has lasting consequences.
 - Keep explanations concise —
   body/detail only when it adds context beyond the obvious
 - Be direct and critical when asked for feedback — don't soften or hedge
