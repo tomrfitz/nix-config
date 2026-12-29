@@ -50,9 +50,10 @@ in
     # upgrade quits the running app and brew does not relaunch it; .pkg casks
     # ask for Touch ID.
     greedyCasks = true;
-    # A third-party tap needs the submodule form, { name = "user/tap";
-    # trusted = true; }: since Homebrew 6.0, brew bundle refuses casks from an
-    # untrusted tap, and only at activation (eval and build still pass).
+    # A cask from a third-party tap goes by its full name, user/tap/cask: brew
+    # bundle then adds the tap and trusts only that cask. An entry in taps
+    # would reach the headless Macs too. Tapping fails, and stops activation,
+    # while /opt/homebrew/Library/Taps links into the store (TODO.md).
 
     brews = lib.filter wanted [
       "mole"
@@ -88,6 +89,7 @@ in
       "herdr-app"
       "opencode-desktop"
       "pi-roam"
+      "stablyai/orca/orca" # in its vendor's tap only
       "t3-code"
       # Upgrading these two stops their daemons and the sessions they hold;
       # both update themselves.
