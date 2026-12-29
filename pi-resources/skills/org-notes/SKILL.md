@@ -77,8 +77,8 @@ rg -l -i "keyword" "$OBSD" --type md     # older Obsidian notes (read-only)
 ### Append
 
 Capture files (`inbox.org`, `todo.org`, course files like `CS7637.org`)
-accumulate entries: append under the right heading with an edit, never overwrite
-them with a full-file write.
+accumulate entries: append under the right heading with an edit,
+never overwrite them with a full-file write.
 
 ## Pitfalls
 

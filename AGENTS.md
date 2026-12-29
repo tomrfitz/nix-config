@@ -31,10 +31,9 @@ Each Mac has one charge limiter (same section).
 `trfnix` is a real NixOS install useful for prototyping NixOS service configs
 (and the only host that exercises the Linux desktop modules);
 it has been powered off since ~2026-03, so the daily pipeline only evaluates it.
-`trfwsl` runs NixOS-WSL with Tailscale, ollama, a Rex server
-(see Rex),
-Attic and the auto-update pipeline; its homelab is off until trflab
-(see Roadmap).
+`trfwsl` runs NixOS-WSL with Tailscale, ollama, a Rex server (see Rex),
+Attic and the auto-update pipeline;
+its homelab is off until trflab (see Roadmap).
 
 ## Commands
 
@@ -69,8 +68,9 @@ and the many unattended switches that changed it since haven't frozen.
 Its logs are in `~/Library/Logs/paneru.err.log`.
 
 Project templates: `nixify [default|python-uv|cpp]` runs
-`nix flake init -t ~/nix-config#<name>` and then the tail nix cannot do (git
-init, intent-to-add of the written files, `.envrc` fallback, `direnv allow`).
+`nix flake init -t ~/nix-config#<name>` and then the tail nix cannot do
+(git init, intent-to-add of the written files, `.envrc` fallback,
+`direnv allow`).
 Templates carry the strict lint tier over the global floor.
 See `templates/`.
 
@@ -78,8 +78,8 @@ See `templates/`.
   (uses cached tarball; add `--refresh` to force re-fetch after a push)
 - `nh darwin switch .` — local iteration escape hatch
   (dirty/uncommitted changes; flakeref is positional in nh 4.x)
-- `nh darwin switch --refresh` — force re-fetch from remote
-  (what `nrsr` runs); does **not** bump `flake.lock`
+- `nh darwin switch --refresh` — force re-fetch from remote (what `nrsr` runs);
+  does **not** bump `flake.lock`
 - `nh darwin switch --refresh --update` — force re-fetch + bump inputs
 
 Personal `nr*` aliases (declared in `modules/shared/home/shell.nix`).
@@ -182,8 +182,7 @@ Keep host files concise, idiomatic, portable, and composable:
   status line in `config/claude-statusline.sh`,
   wiring in `modules/shared/home/claude-code.nix`
 - Other agent harnesses: pi in `modules/shared/home/pi.nix`
-  (with `pi-resources/`),
-  omp in `omp.nix`, Hermes on `fortis` in `hermes.nix`
+  (with `pi-resources/`), omp in `omp.nix`, Hermes on `fortis` in `hermes.nix`
   (upstream's home-manager module, listed in `flake.nix`'s `mac` profile);
   the Anthropic API key pi and omp read
   (Max's monthly API credits; 1Password, never exported)
@@ -197,8 +196,8 @@ Keep host files concise, idiomatic, portable, and composable:
   (linked into `~/.config/claude/skills/` by `claude-code.nix`,
   and as `~/.agents/skills`, which omp and pi read, by `default.nix`);
   for this repo only in `.claude/skills/`. omp's global instructions come from
-  the same `config/agents.md` (`omp.nix`); its memory settings (Mnemopi,
-  auto-retain off) live in its own `~/.omp/agent/config.yml`
+  the same `config/agents.md` (`omp.nix`); its memory settings
+  (Mnemopi, auto-retain off) live in its own `~/.omp/agent/config.yml`
 - Claude Code plugins: `enabledPlugins` in `config/claude-settings.json`,
   from Anthropic's built-in plugin directory
   (Obsidian, kept for reading the archived vault and for defuddle,
@@ -206,8 +205,7 @@ Keep host files concise, idiomatic, portable, and composable:
   so omp and pi don't see them
 - MCP servers: `programs.mcp`
   (Claude Code picks them up via `enableMcpIntegration`);
-  the Zotero server, its CLI
-  (both uvx-wrapped)
+  the Zotero server, its CLI (both uvx-wrapped)
   and the Linux app in `modules/shared/home/zotero.nix`,
   which also merges the server into the Claude desktop app's config on darwin;
   the Lunch Money server in `modules/shared/home/lunchmoney.nix`,
@@ -251,9 +249,9 @@ Keep host files concise, idiomatic, portable, and composable:
 - **Brew-preferred exceptions:** 1Password, Ghostty (macOS app integration).
   **Vendor-installer exception:** the Claude Code CLI on macOS
   (Anthropic's native installer keeps it current alongside the desktop app's
-  bundled copy, which shares the config directory); home-manager still owns its
-  config via `package = null`, in `~/.config/claude` (`CLAUDE_CONFIG_DIR`, which
-  launchd also hands to GUI apps).
+  bundled copy, which shares the config directory);
+  home-manager still owns its config via `package = null`, in `~/.config/claude`
+  (`CLAUDE_CONFIG_DIR`, which launchd also hands to GUI apps).
   Emacs is nix-owned (emacs-overlay, nixpkgs emacs 31 on both platforms) —
   see `modules/shared/home/emacs.nix`
 - **Language tooling belongs in project devShells**, not in the system config —
@@ -283,8 +281,9 @@ Keep host files concise, idiomatic, portable, and composable:
   and install a writable copy from activation when the content changes,
   as `zen.nix` does for `profiles.ini`
 - **A few rarely-changing files from a larger upstream repo**:
-  a pinned sparse `fetchFromGitHub` (`sparseCheckout`) or a pinned `fetchurl`
-  (the Emacs icon), not a vendored copy or a whole-repo flake input.
+  a pinned sparse `fetchFromGitHub` (`sparseCheckout`)
+  or a pinned `fetchurl` (the Emacs icon),
+  not a vendored copy or a whole-repo flake input.
   Bump by setting `hash = lib.fakeHash` and copying the hash nix reports
 
 ### Guardrails
@@ -386,9 +385,9 @@ which the `mac` profile imports, so CI, `lenis`,
 `trfnix` and `trfwsl` evaluate without fetching anything private.
 A Mac with a checkout at `~/Projects/nix-private` builds with that instead:
 the `nr*` aliases and `just check`/`just eval` pass
-`--override-input private git+file://…` when the folder exists (tracked files
-only, so `git add` a new file first), and the override never reaches
-`flake.lock`.
+`--override-input private git+file://…` when the folder exists
+(tracked files only, so `git add` a new file first),
+and the override never reaches `flake.lock`.
 The 06:30 `auto-rebuild` daemon runs as root,
 so it never reads that user-writable checkout:
 it overrides with the store copy the current generation was built from
@@ -408,10 +407,10 @@ What they hold, and their own rules, are in that repo's `AGENTS.md`.
 - **macOS theming:** native system appearance
   (Ghostty and Zed respond to system dark/light preference);
   Flexoki theme for Zed/Emacs
-- **Fonts:** Sarasa Gothic SC orthography everywhere
-  (since 2026-10-13):
-  `Sarasa Fixed SC` (monospace; Iosevka Latin, no ligatures,
-  CJK at exactly two cells) and `Sarasa UI SC` (sans; Inter Latin).
+- **Fonts:** Sarasa Gothic SC orthography everywhere (since 2026-10-13):
+  `Sarasa Fixed SC`
+  (monospace; Iosevka Latin, no ligatures, CJK at exactly two cells)
+  and `Sarasa UI SC` (sans; Inter Latin).
   One family covers Latin, Greek, Cyrillic, Hangul, kana and Han,
   so no CJK fallback fonts or fontsets.
   Fontconfig defaults in `modules/shared/home/fonts.nix`
@@ -429,14 +428,12 @@ Pass the flake host (`fortis` for a new Mac):
 without it the script uses the machine's current name,
 which on a fresh Mac is a default like `Toms-MacBook-Pro`.
 
-The script handles: Xcode CLT (darwin), Nix installation
-(nixos.org's script),
+The script handles: Xcode CLT (darwin), Nix installation (nixos.org's script),
 repo clone, first `darwin-rebuild`/`nixos-rebuild`
 (which installs Homebrew through nix-homebrew on darwin),
 and Claude Code's native installer (darwin).
-The manual post-bootstrap steps are signing into 1Password and
-(on darwin)
-Apple ID, and opening Karabiner-Elements once:
+The manual post-bootstrap steps are signing into 1Password
+and (on darwin) Apple ID, and opening Karabiner-Elements once:
 the cask registers nothing until then,
 and its settings window lists the approvals to grant
 (background services, Accessibility, the driver extension).
@@ -498,13 +495,13 @@ daily CI:      fail if flake.lock hasn't changed on main for 10 days (watchdog)
 ```
 
 To check a binary cache hit, read the exit status of
-`nix path-info --store https://tomrfitz.cachix.org <path>` (a miss prints the
-path, then an error, and exits 1; pipe nothing through `head`/`tail`) or fetch
-`<cache>/<hash>.narinfo` and expect HTTP 200.
+`nix path-info --store https://tomrfitz.cachix.org <path>`
+(a miss prints the path, then an error, and exits 1;
+pipe nothing through `head`/`tail`) or fetch `<cache>/<hash>.narinfo`
+and expect HTTP 200.
 
-Key files, status checks
-and diagnosing a failed run: the `auto-update` skill
-(`.claude/skills/auto-update/SKILL.md`).
+Key files, status checks and diagnosing a failed run:
+the `auto-update` skill (`.claude/skills/auto-update/SKILL.md`).
 
 ### Naming convention
 

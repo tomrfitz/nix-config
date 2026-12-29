@@ -7,10 +7,12 @@ Repo-wide rules are in the root `AGENTS.md`.
 On the Macs the Rex app (a cask on `fortis`, installed by hand on `lenis`) runs
 the server and bundles the `rex` CLI.
 A Linux host that lists `modules/nixos/system/rex.nix` in `flake.nix` (`trfwsl`)
-runs a personal server from Rex's own flake (input `rex`, the preview channel):
-a systemd user service of the login user (`journalctl --user -u rex`), kept
-across logouts by lingering, with a tailnet node of its own, `<host>-rex`, as
-the app has on each Mac.
+runs a personal server from Rex's own flake
+(input `rex`, the preview channel):
+a systemd user service of the login user
+(`journalctl --user -u rex`),
+kept across logouts by lingering, with a tailnet node of its own, `<host>-rex`,
+as the app has on each Mac.
 
 - Personal mode is what upstream recommends for a single-user machine
   ([server modes](https://www.superlogical.com/rex/docs/linux/server-modes)).

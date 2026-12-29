@@ -60,9 +60,9 @@ Run the cheap sources first and stop once the question is answered.
    ```
 
    Transcripts are in
-   `~/.omp/agent/sessions/<cwd with / replaced by ->/*.jsonl`; find them with
-   `rg -l -i`, then pull matching text (the title is the last `title_change`
-   record's `.title`):
+   `~/.omp/agent/sessions/<cwd with / replaced by ->/*.jsonl`;
+   find them with `rg -l -i`, then pull matching text
+   (the title is the last `title_change` record's `.title`):
 
    ```bash
    jq -r --arg q '<topic>' '

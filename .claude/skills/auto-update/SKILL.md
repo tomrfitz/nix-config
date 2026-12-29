@@ -59,8 +59,9 @@ The schedule is in the root `AGENTS.md` (Automation).
 `journalctl -u auto-update -o short-iso | grep '==>'` shows how far each run
 got.
 On the Mac, each run in `/var/log/auto-rebuild.log` starts with a dated `==>`
-line, the log has ANSI codes (`sed 's/\x1b\[[0-9;]*m//g'`), and
-`launchctl print system/org.nixos.auto-rebuild` counts runs since boot only
+line, the log has ANSI codes
+(`sed 's/\x1b\[[0-9;]*m//g'`),
+and `launchctl print system/org.nixos.auto-rebuild` counts runs since boot only
 ("Could not find service" means it is unloaded: see the plist note above).
 
 **Diagnose a build failure from the Mac:**

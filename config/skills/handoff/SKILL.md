@@ -11,8 +11,8 @@ can continue without this conversation.
 
 ## 1. Gather state
 
-- In a repo: `git status --short`, `git log --oneline '@{upstream}..HEAD'`
-  (unpushed), `git stash list`.
+- In a repo: `git status --short`,
+  `git log --oneline '@{upstream}..HEAD'` (unpushed), `git stash list`.
 - From the conversation: what was decided, what changed,
   what was verified and how, what's next, what's blocked and on whom.
 

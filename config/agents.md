@@ -2,9 +2,8 @@
 
 Project-agnostic guidance for AI coding agents.
 Deployed on nix hosts to `~/.config/AGENTS.md`, `~/.config/claude/CLAUDE.md`,
-`~/.omp/agent/AGENTS.md`, `~/.pi/agent/AGENTS.md`, `~/.gemini/AGENTS.md`
-(Antigravity CLI)
-and Codex's home by home-manager;
+`~/.omp/agent/AGENTS.md`, `~/.pi/agent/AGENTS.md`,
+`~/.gemini/AGENTS.md` (Antigravity CLI) and Codex's home by home-manager;
 copied by hand to `%USERPROFILE%\.claude\CLAUDE.md` on the Windows PC.
 Host-specific facts are in Tools, under Nix hosts and Windows (NT).
 
@@ -142,8 +141,8 @@ Its WSL guest, trfwsl, is NixOS-WSL and counts as a nix host.
 - Treat verifiable literals
   (version numbers, dates, commit SHAs, hashes, release tags)
   as facts to confirm from an authoritative source in-repo or upstream docs
-  before acting (especially before commit-message rewrites or release metadata
-  edits)
+  before acting
+  (especially before commit-message rewrites or release metadata edits)
 
 ## Code organization
 
@@ -237,8 +236,8 @@ Its WSL guest, trfwsl, is NixOS-WSL and counts as a nix host.
 - When the user is thinking out loud,
   participate in the thinking rather than immediately structuring it into action
   items
-- Keep three things separate: what you verified
-  (cite it), the user's own view, and what neither of you knows.
+- Keep three things separate: what you verified (cite it), the user's own view,
+  and what neither of you knows.
   Never present the user's opinion back as outside consensus.
 - The user often adds asides mid-task ("oh and…").
   Handle quick, related ones inline.

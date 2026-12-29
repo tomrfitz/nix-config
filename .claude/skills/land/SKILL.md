@@ -31,8 +31,8 @@ Amending unpushed commits is fine.
 
 - Start from a clean index: `git reset -q` (keeps the working tree).
   Stale pre-staged snapshots must not leak into a commit.
-- Don't use intent-to-add
-  (`git add -N`): it trips the pre-commit hook's stash/restore.
+- Don't use intent-to-add (`git add -N`):
+  it trips the pre-commit hook's stash/restore.
   New files stay untracked until their commit.
 - Whole files when a file is one topic: `git add <file>`.
 - One topic's hunks from a mixed file:
@@ -68,8 +68,9 @@ Fix and restage until it passes.
   Commits are signed by default.
   On fortis signing goes through 1Password's `op-ssh-sign`
   (`modules/darwin/home/git.nix`); if it fails because 1Password is locked
-  ("failed to fill whole buffer"), ask the user to unlock it. lenis signs with
-  its own key through `ssh-keygen` (`modules/darwin/home/headless.nix`).
+  ("failed to fill whole buffer"),
+  ask the user to unlock it. lenis signs with its own key through `ssh-keygen`
+  (`modules/darwin/home/headless.nix`).
   Never commit with `--no-gpg-sign`.
 - Before the first commit, back up the worktree
   (`rsync -a --exclude .git ./ <scratch>/tree/`).

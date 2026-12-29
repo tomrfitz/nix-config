@@ -49,8 +49,7 @@ so each record describes the exact file attached to it:
   since manuscript wording often differs from the published text.
 - Two records of the same version are a true duplicate:
   `zotero-cli duplicates merge --keeper-key <K> --duplicate-keys <D>`
-  (`--dry-run` first),
-  keeping the record with more state
+  (`--dry-run` first), keeping the record with more state
   (notes, annotations, a clean DOI, the unsuffixed citation key)
   after copying any metadata only the other one has.
   Zotero's duplicate pane also flags every preprint/published pair by title;
@@ -123,8 +122,9 @@ Import gotchas:
 ## Full texts
 
 - Find Full Text (Zotero 10, `Zotero.Attachments.getFileResolvers`) tries the
-  doi.org page, the item's URL, Zotero's open-access lookup, then custom
-  resolvers from the hidden pref `extensions.zotero.findPDFs.resolvers`.
+  doi.org page, the item's URL, Zotero's open-access lookup,
+  then custom resolvers from the hidden pref
+  `extensions.zotero.findPDFs.resolvers`.
   It never uses the OpenURL resolver:
   institutional access comes from the network the machine is on.
   It skips items that already hold a PDF.

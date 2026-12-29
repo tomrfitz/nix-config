@@ -1,15 +1,12 @@
 {
     "name": "flexoki-canonical",
     "displayName": "Flexoki (Canonical)",
-    "description": "Spec-faithful Flexoki color theme",
-    "publisher": "tomrfitz",
     "version": "0.1.0",
-    "engines": {
-        "vscode": "^1.60.0"
-    },
+    "description": "Spec-faithful Flexoki color theme",
     "categories": [
         "Themes"
     ],
+    "publisher": "tomrfitz",
     "contributes": {
         "themes": [
             {
@@ -23,5 +20,8 @@
                 "path": "./flexoki-light-color-theme.json"
             }
         ]
+    },
+    "engines": {
+        "vscode": "^1.60.0"
     }
 }

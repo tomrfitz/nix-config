@@ -5,9 +5,8 @@
 Decided: lid open with the display asleep,
 its own key for GitHub and commit signing, batt holding the charge at 40%.
 Why: while lenis's screen is locked, 1Password's agent refuses to sign
-(no commit, no fetch over the SSH remote)
-and Touch ID sudo hangs (`nrs` run from fortis sat at `sudo` until someone
-unlocked lenis).
+(no commit, no fetch over the SSH remote) and Touch ID sudo hangs
+(`nrs` run from fortis sat at `sudo` until someone unlocked lenis).
 
 - [ ] lenis's own key is registered at GitHub for signing and authentication
       (2026-11-10; `ssh -T git@github.com` answers from lenis).
@@ -52,13 +51,12 @@ unlocked lenis).
 - [ ] fortis: remove `/opt/homebrew/Library/Taps`
       (`rm`, no sudo: the folder is the user's).
       It still links to the store's empty `taps-env` from
-      when `mutableTaps` was off
-      (until 58fa34e),
+      when `mutableTaps` was off (until 58fa34e),
       which only old generations keep alive: after a GC it dangles,
       and `brew tap` can't write into the store.
 - [ ] lenis: once it has switched without `file-handlers.nix`,
-      remove `~/Applications/Rex Open.app` and `~/.local/state/rex-open.stamp`
-      (no sudo).
+      remove `~/Applications/Rex Open.app`
+      and `~/.local/state/rex-open.stamp` (no sudo).
       Ten types (`.bash`, `.conf`, `.diff` and others) still open with it,
       and its script goes once GC drops the old generations;
       with the app gone macOS should pick another handler.
@@ -90,12 +88,13 @@ unlocked lenis).
       without 20 upstream clones
       (`nixpkgs`, `zed`, `topgrade` among them),
       `node_modules`, `.venv`, `target` and `__pycache__`.
-      Still only on lenis: `~/media` (231 GB, too slow over DERP), `~/Downloads`
-      (28 GB),
-      `~/backup`, `~/Calibre Library`, `~/booklore`, Stardew Valley saves
-      (`~/.config/StardewValley`), atuin's history, and the uv tools (`beets`,
-      `markitdown`, `rendercv`, `pptx2md`, `aw-client`), which belong in nix if
-      they are still wanted.
+      Still only on lenis: `~/media`
+      (231 GB, too slow over DERP),
+      `~/Downloads` (28 GB), `~/backup`, `~/Calibre Library`, `~/booklore`,
+      Stardew Valley saves (`~/.config/StardewValley`), atuin's history,
+      and the uv tools
+      (`beets`, `markitdown`, `rendercv`, `pptx2md`, `aw-client`),
+      which belong in nix if they are still wanted.
 - [ ] lenis keeps the data of the 46 casks its switch removes,
       for a move to fortis: no uninstall step
       or package receipt touches a data directory
@@ -178,8 +177,8 @@ unlocked lenis).
      (the `plugin-authoring` skill; <https://claude.com/blog/claude-code-mods>).
   3. A project agent kit in `templates/`: an AGENTS.md skeleton,
      plus `.claude/settings.json` with a SessionStart hook writing
-     `direnv export bash` to `$CLAUDE_ENV_FILE` (desktop sessions don't get
-     direnv) and a formatter hook.
+     `direnv export bash` to `$CLAUDE_ENV_FILE`
+     (desktop sessions don't get direnv) and a formatter hook.
      Later, link `config/skills/` into pi too.
 - **Unverified:**
   - `ssh tomrfitz-pc 'wsl.exe -d NixOS -- <cmd>'` over SSH
@@ -305,8 +304,9 @@ the inputs audit below that week, and the September batch on 2026-09-23
    delete `modules/darwin/home/{auto-rebuild,aerospace,sketchybar}.nix`.
    Also: paneru settings moved off the deprecated flat `[options]` keys onto
    `swipe.gesture` (vertical workspace swipe off — it fired on ordinary drags;
-   re-check key names at the `v0.4.4` pin), karabiner activation `cmp`-guarded
-   and via `run`, `paneru-restart` alias dropped.
+   re-check key names at the `v0.4.4` pin),
+   karabiner activation `cmp`-guarded and via `run`,
+   `paneru-restart` alias dropped.
 5. `nixos: noctalia v5, homelab fixes, base firefox` —
    `modules/nixos/home/desktop.nix`, `modules/nixos/system/auto-update.nix`,
    `modules/nixos/system/homelab/{sabnzbd,vpn,default}.nix`,
@@ -340,9 +340,9 @@ the inputs audit below that week, and the September batch on 2026-09-23
    The `just update` bump is a separate, later commit (Steps 4).
 
 The audit docs (June review, August currency review, cruft cut, landing plan)
-were folded into the Evidence section at the end of this file on 2026-09-01 and
-deleted; only `emacs-overhaul-1f5cf88.patch` (raw code for the salvage list)
-stays untracked.
+were folded into the Evidence section at the end of this file on 2026-09-01
+and deleted; only `emacs-overhaul-1f5cf88.patch`
+(raw code for the salvage list) stays untracked.
 Do not add new planning docs; this file is the plan.
 
 ### Steps
@@ -361,8 +361,8 @@ Do not add new planning docs; this file is the plan.
    (`ln: Permission denied` into the store)
    until the old link is removed by hand — keep such paths a single link,
    as pi.nix now does with a link farm.
-2. `git rebase origin/main` — the only conflict is `flake.lock`; keep ours
-   (newer).
+2. `git rebase origin/main` — the only conflict is `flake.lock`;
+   keep ours (newer).
    Push; CI evaluates all three hosts + formatting.
 3. **First switch done 2026-09-03** (generation 317, from the local tree).
    It froze the Mac: every mouse-down stalled all input until a forced restart;
@@ -388,8 +388,7 @@ Do not add new planning docs; this file is the plan.
    paneru follows `main` and uses upstream's own package
    (crane, luajit; nixpkgs' apple-sdk supplies `DEVELOPER_DIR`),
    so the local build override in flake.nix is gone;
-   noctalia input on the renamed `noctalia-dev/noctalia` repo
-   (HEAD ≥ beta.10);
+   noctalia input on the renamed `noctalia-dev/noctalia` repo (HEAD ≥ beta.10);
    `programs.niri.package = pkgs.niri`
    (niri-flake is frozen, nixpkgs' niri is current — an interim step:
    the input itself went the same day and the option is back to its default,
@@ -450,9 +449,10 @@ the standalone home-manager CLI dropped; niri went home-manager native.
       the script dry-runs the selection and fails the job, with nothing built,
       if any derivation it would build is unfree.
       The unfree names come from re-evaluating the configuration with
-      `allowUnfree = false` and a tracing `allowUnfreePredicate` (a .drv carries
-      no licence); the guard also fails if that evaluation reaches a different
-      system derivation.
+      `allowUnfree = false` and a tracing `allowUnfreePredicate`
+      (a .drv carries no licence);
+      the guard also fails if
+      that evaluation reaches a different system derivation.
 - [ ] After the user sets the `cachix` environment secret,
       delete the repo-level `CACHIX` secret
       and confirm a main push run still pushes.
@@ -509,12 +509,13 @@ the standalone home-manager CLI dropped; niri went home-manager native.
 - **Winter break** → probable-tier cuts:
   (`ruff.nix` left this list 2026-09-07: it became `python.nix`,
   the nix-owned ruff/ty floor — see CLAUDE.md "Global floor vs project tier")
-  helix (+ its theme TOMLs), `vesktop.nix` (+ audacity/pear-desktop; chatterino2
-  stays — used sometimes, per user 2026-09-03), dix + `just diff`, the font
-  hoard (keep Sarasa + symbols/emoji), stale casks (daisydisk, pearcleaner,
-  netnewswire, element, sf-symbols, zoom, one of xcodes-app/xcodes, KakaoTalk,
-  RapidClick), rarely-used packages (yazi, mcrcon, nix-init, pandoc, tldr, witr,
-  lazygit, htop).
+  helix (+ its theme TOMLs), `vesktop.nix`
+  (+ audacity/pear-desktop; chatterino2 stays — used sometimes,
+  per user 2026-09-03), dix + `just diff`, the font hoard
+  (keep Sarasa + symbols/emoji),
+  stale casks (daisydisk, pearcleaner, netnewswire, element, sf-symbols, zoom,
+  one of xcodes-app/xcodes, KakaoTalk, RapidClick), rarely-used packages
+  (yazi, mcrcon, nix-init, pandoc, tldr, witr, lazygit, htop).
   Then the no-rename structure wins:
   split the 200-line `shared/home/default.nix`,
   merge darwin git/zsh/topgrade into shared via `isDarwin`,
@@ -526,27 +527,28 @@ the standalone home-manager CLI dropped; niri went home-manager native.
   to use the API credits, the ChatGPT plan and Google AI Pro side by side;
   its provider steps are in `~/Documents/notes/agent-harnesses.org`.
   Since 2026-10-07 Max includes $200 a month of Claude API credits in the linked
-  Console org (the API and the Agent SDK only, not Claude Code sessions or extra
-  usage), so third-party harnesses have a sanctioned Anthropic path: pi and omp
-  run on them since 2026-10-09 (`anthropic-api-key.nix`), and pi's
-  `claude-bridge/*` models still draw plan limits. omp is on trial on the Mac
-  since 2026-09-23 (`omp.nix`, ~1.1 GiB).
+  Console org
+  (the API and the Agent SDK only, not Claude Code sessions or extra usage),
+  so third-party harnesses have a sanctioned Anthropic path:
+  pi and omp run on them since 2026-10-09 (`anthropic-api-key.nix`),
+  and pi's `claude-bridge/*` models still draw plan limits. omp is on trial on
+  the Mac since 2026-09-23 (`omp.nix`, ~1.1 GiB).
   Research: `~/Documents/notes/agent-harnesses.org`.
   Retiring them all means pi.nix, omp.nix,
   hermes.nix and the hermes-agent input, `pi-resources/`, pilish in Emacs,
   Zed's copilot agent server
   (plus github-copilot-cli and amp-acp, added in Zed's UI and never declared;
-  Zed's own agent defaults also point at zed.dev/copilot/google models), `~/.pi`
-  (516 MB),
-  `~/.omp`, `~/.hermes`, and amp's unmanaged `~/.amp` and `~/.local/bin/amp`.
+  Zed's own agent defaults also point at zed.dev/copilot/google models),
+  `~/.pi` (516 MB), `~/.omp`, `~/.hermes`,
+  and amp's unmanaged `~/.amp` and `~/.local/bin/amp`.
 - **Only if the itch survives the structure wins** → the full `features/` layout
-  rename (the `feature-colocation` branch + `stash@{0}` are the blueprint: flat
-  `features/<name>/{default,home,darwin,nixos}.nix` + explicit `profiles/`;
+  rename (the `feature-colocation` branch + `stash@{0}` are the blueprint:
+  flat `features/<name>/{default,home,darwin,nixos}.nix` + explicit `profiles/`;
   re-derive with `git mv`, never merge the branch; delete both afterwards).
 - **When the next assignment write-up hurts** → the remaining Emacs salvage
-  items from `emacs-overhaul-1f5cf88.patch` (org QoL block first; then LSP
-  extras, cape/consult-dir, jinx — nix side is ready: enchant AppleSpell +
-  aspell en/it).
+  items from `emacs-overhaul-1f5cf88.patch`
+  (org QoL block first; then LSP extras, cape/consult-dir, jinx —
+  nix side is ready: enchant AppleSpell + aspell en/it).
 - **When a month passes with no daemon run** → the auto-rebuild wake gap
   (the Mac sleeps through 06:30;
   launchd runs a missed calendar job on the next wake, but not after a shutdown;
@@ -562,8 +564,7 @@ the standalone home-manager CLI dropped; niri went home-manager native.
   it is what put atuin 18.19 back over a database already migrated by 18.21.
   The two domains now warn instead (`settings.nix`).
   The 2026-09-24 run then got as far as `brew bundle`,
-  where WeChat's greedy upgrade needed sudo
-  (`chgrp` on its bundle),
+  where WeChat's greedy upgrade needed sudo (`chgrp` on its bundle),
   which nothing unattended can answer: brew reverted it,
   activation stopped before home-manager again,
   and the revert's leftover broke the next interactive switch
@@ -593,8 +594,9 @@ the standalone home-manager CLI dropped; niri went home-manager native.
   (AlDente, iA Writer, Overcast, GlobalProtect, TinkerTool, Horse, GhostMD,
   Subway Builder, ZenNotes).
 - **Audit follow-ups (2026-10-13)** → Maccy trial:
-  its login item is gone and the cask stays; try Spotlight's clipboard history
-  (⌘Space, then ⌘4) and drop the `maccy` cask if it holds up.
+  its login item is gone and the cask stays;
+  try Spotlight's clipboard history (⌘Space, then ⌘4) and drop the `maccy` cask
+  if it holds up.
   Tot: its dots are exported to `~/Documents/notes/tot-export.org` except dot 4
   (credentials and ID numbers),
   which goes into 1Password by hand; then quit Tot and trash it
@@ -639,11 +641,12 @@ the standalone home-manager CLI dropped; niri went home-manager native.
   the August audit showed 20%+ of the config was one-week experiments.
 - Read the `nh` diff before activating:
   a bump once added the 540 MiB nix 1Password GUI to the darwin closure through
-  Zen's `nativeMessagingHosts` (home-manager started building them even with the
-  cask); surprise ADDED lines are the tell.
+  Zen's `nativeMessagingHosts`
+  (home-manager started building them even with the cask);
+  surprise ADDED lines are the tell.
 - Inputs float: no tag pins, no `follows` to old revs for back-compat.
-  When a bump breaks something, adapt the config
-  (or the package) to upstream; a pin is a last resort and carries a REVISIT.
+  When a bump breaks something, adapt the config (or the package) to upstream;
+  a pin is a last resort and carries a REVISIT.
 
 ## Homelab
 
@@ -653,13 +656,12 @@ the standalone home-manager CLI dropped; niri went home-manager native.
       tailscaled stayed dead after boot
       until `sudo tailscale down && sudo tailscale up`
       (a 28-day outage ended 2026-09-26).
-      Mullvad was the likely cause, and the homelab
-      (with Mullvad)
-      is off on trfwsl since 2026-10-01: after the next reboot,
-      confirm Tailscale comes up on its own.
-      The cause is unproven (not `After=` ordering:
-      systemd waits for `ExecStartPost` too); if it recurs,
-      read `journalctl -b -u tailscaled -u mullvad-daemon` first.
+      Mullvad was the likely cause,
+      and the homelab (with Mullvad) is off on trfwsl since 2026-10-01:
+      after the next reboot, confirm Tailscale comes up on its own.
+      The cause is unproven
+      (not `After=` ordering: systemd waits for `ExecStartPost` too);
+      if it recurs, read `journalctl -b -u tailscaled -u mullvad-daemon` first.
       If it comes back on trflab with Mullvad, the cheap fixes sit in `vpn.nix`:
       a tailscaled `ExecStartPost`
       (or a oneshot like `tailscale-route-fix`)
@@ -668,11 +670,10 @@ the standalone home-manager CLI dropped; niri went home-manager native.
 - [ ] Homelab back on trfwsl as trflab's rehearsal,
       serving the existing DrivePool (`/mnt/k`, 98% full on 2026-11-05).
       First the VPN: replace Mullvad's daemon in `vpn.nix` with wg-quick policy
-      routing (`Table = off`, an `ip rule` from the tunnel address, SABnzbd
-      bound to it; MrSom3body's `modules/arr/proton-vpn`).
+      routing (`Table = off`, an `ip rule` from the tunnel address,
+      SABnzbd bound to it; MrSom3body's `modules/arr/proton-vpn`).
       Tested 2026-11-05 on WSL kernel 6.18.54.1: `modprobe wireguard`,
-      a kernel tunnel between two network namespaces
-      (handshake, pings),
+      a kernel tunnel between two network namespaces (handshake, pings),
       and the `ip rule` split (bound traffic via `wg0`, the rest via main).
       Untested: a live Mullvad tunnel through WSL's NAT,
       which needs a Mullvad device slot.
@@ -736,9 +737,8 @@ Memtest the reused DDR4 overnight before committing.
 
 - **Hardware:** i5-12400 (Quick Sync handles Plex transcode) on an ASRock B760M
   Pro-A D4 in the Fractal Focus G Mini, with a 512 GB NVMe boot drive.
-  Reuses the Noctua NH-U9S
-  (LGA 1700 kit),
-  the 2×8 GB DDR4, the EVGA 550 G2 and the GTX 1070 for light ollama,
+  Reuses the Noctua NH-U9S (LGA 1700 kit), the 2×8 GB DDR4,
+  the EVGA 550 G2 and the GTX 1070 for light ollama,
   which needs the `legacy_580` driver
   (`config.boot.kernelPackages.nvidiaPackages.legacy_580`) with
   `hardware.nvidia.open = false` (CUDA 13 and PyTorch 2.15 drop Pascal).
@@ -760,19 +760,22 @@ Memtest the reused DDR4 overnight before committing.
       (`legacy_580`, `hardware.nvidia.open = false`);
       auto-rebuild via systemd timer
 - [ ] Storage: mergerfs + SnapRAID (`services.snapraid`) over ext4 data disks
-      with one parity disk; mount the old DrivePool drives (file-level NTFS
-      pooling, files under hidden `PoolPart.*`) individually and rsync media in;
-      dedupe if duplication was on; verify checksums; then reuse the old drives
-      as data disks or backup targets
+      with one parity disk; mount the old DrivePool drives
+      (file-level NTFS pooling, files under hidden `PoolPart.*`)
+      individually and rsync media in; dedupe if duplication was on;
+      verify checksums; then reuse the old drives as data disks
+      or backup targets
 - [ ] Migrate services (trfwsl's copies never held data and are off since
       2026-10-01; the data lives in the Windows-native apps): stateless
-      (recyclarr, openbooks, VPN, tunnel, tailscale) just rebuild; SQLite
-      services (*arr, sabnzbd, qbittorrent, plex, jellyfin, seerr, tautulli,
-      calibre, bookshelf, minecraft) stop → rsync `/var/lib/homelab/<svc>` →
-      start; Postgres (immich, spliit) pg_dump/restore — re-run Immich ML jobs
-      rather than migrating pgvecto.rs embeddings; re-point the Cloudflare
-      tunnel; Plex starts as a fresh server with "Sync My Watch State and
-      Ratings" (decided 2026-09-26)
+      (recyclarr, openbooks, VPN, tunnel, tailscale)
+      just rebuild; SQLite services
+      (*arr, sabnzbd, qbittorrent, plex, jellyfin, seerr, tautulli, calibre,
+      bookshelf, minecraft) stop → rsync `/var/lib/homelab/<svc>` → start;
+      Postgres (immich, spliit) pg_dump/restore —
+      re-run Immich ML jobs rather than migrating pgvecto.rs embeddings;
+      re-point the Cloudflare tunnel;
+      Plex starts as a fresh server with "Sync My Watch State
+      and Ratings" (decided 2026-09-26)
 - [ ] Consider a backup job now (restic/borgmatic) —
       doubles as a migration dry-run
 - [ ] Router recommendation (open in the plan doc); blocked while on eduroam
@@ -826,8 +829,8 @@ Quickstart: `~/Documents/notes/emacs-quickstart.org`.
       `paneru query state` after the restart and tiled once shown, because
       paneru now auto-manages any stray window of a known app
       (<https://github.com/karinushka/paneru/issues/359>).
-      No rule can match it (title is the cwd;
-      rules and Lua events see no subrole).
+      No rule can match it
+      (title is the cwd; rules and Lua events see no subrole).
       Workaround: focus it, `window_manage` (Ctrl+Alt+Shift+F).
       Unblocked upstream: cbeff33
       (2026-10-05, closing #409)
@@ -872,9 +875,10 @@ Quickstart: `~/Documents/notes/emacs-quickstart.org`.
       (<https://github.com/kickingvegas/scrim>, Mac App Store,
       Emacs 29.4+ with a TCP server socket).
 - [ ] `~/Documents/notes/emacs-migration.org` (2026-05-31) is mostly superseded
-      by this section (daemon and macport decisions reversed, its Block C
-      duplicated above): trim it to the reasoning found nowhere else, or delete
-      it — the user's call.
+      by this section
+      (daemon and macport decisions reversed, its Block C duplicated above):
+      trim it to the reasoning found nowhere else, or delete it —
+      the user's call.
 - [ ] Notes repo: `~/Documents/notes` is the canonical location on both
       platforms but its git dir (`~/.local/share/notes-git`) has
       **zero commits** — make the initial commit, then rename the GitHub
@@ -894,8 +898,7 @@ Quickstart: `~/Documents/notes/emacs-quickstart.org`.
 
 Installed outside nix and used (inventory 2026-10-02): Overcast
 (an iPad app from the App Store; `mas` can't see iOS apps,
-so `programs.mas` can't declare it), GlobalProtect
-(Georgia Tech VPN),
+so `programs.mas` can't declare it), GlobalProtect (Georgia Tech VPN),
 TinkerTool + BresinkSoftwareUpdater
 (no cask; kept for spotting new macOS settings),
 Subway Builder (paid, no cask), Xcode (via `xcodes`).
@@ -990,8 +993,8 @@ copy `~/.local/share/atuin/history.db` **and** `history.db-wal`
 (recent history sits in the WAL until a checkpoint)
 and query with sqlite3 (`timestamp` is ns: `date(timestamp/1e9,'unixepoch')`);
 the live ActivityWatch store is
-`~/Library/Application Support/activitywatch/aw-server-rust/sqlite.db` (tables
-`buckets`/`events`, ns times, `json_extract(data,'$.app')`).
+`~/Library/Application Support/activitywatch/aw-server-rust/sqlite.db`
+(tables `buckets`/`events`, ns times, `json_extract(data,'$.app')`).
 
 Blind spots: atuin cannot see agent-run shells
 (Claude Code / pi Bash calls)
@@ -1016,16 +1019,14 @@ Several menubar utilities share a 2026-08-16 login-item mass-relaunch timestamp
   Canary 0.03; STP 0.01).
   Helium 3.4 h but 165 recent opens (thin, but the named Chromium fallback).
   Safari 10.3 h, rising (4.8 h last 90 d).
-- Apps: Ghostty 156 h · VS Code 50.8 h
-  (ended ~Feb, no cask)
-  · Zed 48.4 h, 1,068 opens,
-  active · Obsidian 39.5 h · Claude 13.6 h · Emacs 8.4 h · vesktop 8.2 h
-  (0.1 h/90 d)
-  · League 11.7 h, all pre-May · IINA 6.2 h (unmanaged) vs managed VLC 0 h.
+- Apps: Ghostty 156 h · VS Code 50.8 h (ended ~Feb, no cask) · Zed 48.4 h,
+  1,068 opens, active · Obsidian 39.5 h · Claude 13.6 h · Emacs 8.4 h · vesktop
+  8.2 h (0.1 h/90 d) · League 11.7 h,
+  all pre-May · IINA 6.2 h (unmanaged) vs managed VLC 0 h.
 - CLI: zoxide 718 · nh 434 (incl. `nr*`) · topgrade 362
-  (hard stop 2026-05-15)
-  · claude 295 · eza 126 · paneru 104 · opencode 55 (historic) · helix 24
-  (last March) · nushell 3 (all Feb) · mdbase-tasknotes 0 in 6,885 commands.
+  (hard stop 2026-05-15) · claude 295 · eza 126 · paneru 104 · opencode 55
+  (historic) · helix 24 (last March) · nushell 3
+  (all Feb) · mdbase-tasknotes 0 in 6,885 commands.
   ~19 nix packages + 4 HM programs are hard zeros
   (the packages.nix list in the prep checklist).
 - Interactive shell use collapsed ~90% after the March job start
@@ -1043,16 +1044,17 @@ Several menubar utilities share a 2026-08-16 login-item mass-relaunch timestamp
 Keep-core (data-supported): Zen
 (+zen.nix, browser-policies)
 · Helium · base OS browser · Ghostty · 1Password (cask+CLI+SSH+signing) · Zed ·
-Emacs (OMSCS driver) · agent stack (claude, pi, kagi/dprint/xdg modules, gh) ·
-paneru + darwin system base · shell core
+Emacs (OMSCS driver) · agent stack
+(claude, pi, kagi/dprint/xdg modules, gh)
+· paneru + darwin system base · shell core
 (zsh/starship/atuin/zoxide/eza/fzf/direnv/nix-index) · git/jj/delta/mergiraf ·
 rg/fd/bat/jq · nh/just/nixd/nixfmt/shellcheck/shfmt/markdownlint-cli2 · tmux ·
-btop/fastfetch · fonts.nix + Atkinson · Obsidian + Tot/One Thing/Velja (827
-opens) · mullvad/tailscale/rustdesk/sops/homelab · active menubar utilities
+btop/fastfetch · fonts.nix + Atkinson · Obsidian + Tot/One Thing/Velja
+(827 opens) · mullvad/tailscale/rustdesk/sops/homelab · active menubar utilities
 (lookaway 310 opens, shottr, maccy, stats, batfi, betterdisplay, thaw,
 keepingyouawake, keyclu, linearmouse, macs-fan-control) ·
-plex/steam/zotero/picard/flighty/hand-mirror/pika/tabtab · Office+MAU (0.9 h/90
-d, real work use).
+plex/steam/zotero/picard/flighty/hand-mirror/pika/tabtab · Office+MAU
+(0.9 h/90 d, real work use).
 Safari's 1Password + Dark Reader MAS extensions stay
 (extension hosts legitimately show mdls-null).
 
@@ -1069,8 +1071,8 @@ The remaining used strays are the Unmanaged list.
 - **paneru** — healthy: v0.4.4 (2026-07-26), Tahoe fixed, 10+ contributors,
   only contender with a first-party nix-darwin module;
   +192 stars in 18 d vs Rift +38.
-  Watch acsandmann/rift (same niche; no flake/module;
-  nixpkgs `rift-wm` stale at 0.4.3).
+  Watch acsandmann/rift
+  (same niche; no flake/module; nixpkgs `rift-wm` stale at 0.4.3).
   The Lua/mlua rework on `main`/`testing`
   (breaking `bind` API, lua feature default-on 2026-08-25,
   needs pkgconf+luajit — issue #361) breaks the local buildRustPackage override
@@ -1091,8 +1093,8 @@ The remaining used strays are the Unmanaged list.
   The overlay only ever added the `llm-agents` scope,
   so bare `pkgs.claude-code` has always been nixpkgs-sourced
   (2.1.177 locked vs npm 2.1.246).
-  Superseded 2026-09-03: input dropped, nixpkgs + home-manager modules
-  (see the inputs audit).
+  Superseded 2026-09-03: input dropped,
+  nixpkgs + home-manager modules (see the inputs audit).
 - **natsumi-browser** — sole maintainer absent ~21 months from 2026-08
   (issue #343); v6.12.1 pre-baked through FF 156 (runway ≈ Nov 2026).
   Moot after the revert.
@@ -1108,8 +1110,9 @@ The remaining used strays are the Unmanaged list.
   its own lock-bump PR unmerged since 2026-08-06, build-fix PR #1853 open;
   pinned niri-stable v25.08 vs nixpkgs 26.04).
   Replaced by nixpkgs `programs.niri` + home-manager
-  `wayland.windowManager.niri` (generic KDL settings) + our own `polkit-agent`
-  user unit; niri.cachix.org substituter removed. niri repo → `niri-wm/niri`.
+  `wayland.windowManager.niri`
+  (generic KDL settings) + our own `polkit-agent` user unit;
+  niri.cachix.org substituter removed. niri repo → `niri-wm/niri`.
 - **nh** — 4.4.2 (2026-07-28) is latest;
   `--bypass-root-check` correct since 4.3.0;
   the #739 root-cache fix is master-only
@@ -1121,11 +1124,11 @@ The remaining used strays are the Unmanaged list.
 - **statix** — nixpkgs switched to the maintained Molybdenum fork
   (PR #516044, 2026-05-06); zero action.
   `treefmt.nix` enables it regardless of the packages.nix entry.
-- **home-manager `programs.claude-code`** — generated plugin renamed `hm`
-  (2026-08-09): managed MCP tools become `mcp__plugin_hm_<server>__*` after the
-  next HM bump; `programs.mcp` untouched.
-  The lock carries it now
-  (checked 2026-09-25),
+- **home-manager `programs.claude-code`** —
+  generated plugin renamed `hm` (2026-08-09):
+  managed MCP tools become `mcp__plugin_hm_<server>__*` after the next HM bump;
+  `programs.mcp` untouched.
+  The lock carries it now (checked 2026-09-25),
   so prefix-dependent permission rules are safe;
   the zotero ones in `config/claude-settings.json` use it.
 - **activitywatch** — stable 0.14 is native arm64
@@ -1135,8 +1138,8 @@ The remaining used strays are the Unmanaged list.
   `brew info --json=v2` arch data or `lipo -archs` on the installed app.
 - **Homelab** — Plex 2026 monetization
   (lifetime pass $249 → $749 on 2026-07-01, remote-play paywalls)
-  strengthens the Jellyfin direction; treat Plex-specific investment
-  (tautulli tooling)
+  strengthens the Jellyfin direction;
+  treat Plex-specific investment (tautulli tooling)
   as short-horizon. recyclarr "maintenance mode" rumor false —
   only v7 templates are frozen, v8.7.1 released 2026-08-07
   (confirm the config uses v8-style templates).
@@ -1151,9 +1154,9 @@ The remaining used strays are the Unmanaged list.
 
 ### Decisions of record
 
-- 2026-09-22 — **Claude Code CLI: Anthropic's native installer on macOS, nixpkgs
-  on Linux; home-manager owns the config everywhere** (`package = null` on
-  darwin).
+- 2026-09-22 —
+  **Claude Code CLI: Anthropic's native installer on macOS, nixpkgs on Linux;
+  home-manager owns the config everywhere** (`package = null` on darwin).
   The nix CLI never actually ran:
   a native install recreated on 2026-05-23 sat in `~/.local/bin`,
   which precedes the nix profile on PATH,
@@ -1161,14 +1164,15 @@ The remaining used strays are the Unmanaged list.
   Most sessions run in the desktop app,
   which bundles its own self-updating copy and shares `~/.claude`,
   so a nix-pinned CLI would only trail it. nixpkgs' wrapper already sets
-  `DISABLE_AUTOUPDATER` and `DISABLE_INSTALLATION_CHECKS`, so
-  `claude-settings.json` no longer sets it (on macOS it would stall the native
-  updater).
+  `DISABLE_AUTOUPDATER` and `DISABLE_INSTALLATION_CHECKS`,
+  so `claude-settings.json` no longer sets it
+  (on macOS it would stall the native updater).
   `settings.json` stays read-only by design:
   `/model` and other runtime writes fail with EACCES,
   so defaults change in `config/claude-settings.json`.
 - 2026-08-26 — **Browsers:** Zen (primary) + Helium
-  (Chromium fallback) + the base OS browser (Safari on macOS, plain `pkgs.firefox` on the Linux DE).
+  (Chromium fallback) + the base OS browser
+  (Safari on macOS, plain `pkgs.firefox` on the Linux DE).
   The earlier "Edge" mention meant the work Windows laptop, not this config.
   `browser-policies.nix` stays as Zen's extension manifest
   (live on Linux, canonical doc on darwin).
@@ -1177,10 +1181,10 @@ The remaining used strays are the Unmanaged list.
   (session, portals with niri's config, keyring, polkit, dconf,
   the graphical-desktop bits) + home-manager `wayland.windowManager.niri`
   (generic KDL attrset; HM `systemd.enable = false` because the NixOS module
-  already installs niri's user units, `portalPackage = null` because portals are
-  system-side).
-  Lost with the flake and re-added by hand: the KDE polkit agent unit
-  (`polkit-agent`).
+  already installs niri's user units,
+  `portalPackage = null` because portals are system-side).
+  Lost with the flake and re-added by hand:
+  the KDE polkit agent unit (`polkit-agent`).
   Lost and not missed: the typed settings DSL, the niri.cachix.org cache
   (nixpkgs niri comes from cache.nixos.org).
   The HM `xdg.portal` block went too —
@@ -1199,13 +1203,12 @@ The remaining used strays are the Unmanaged list.
   Built-in web search covers the need;
   `claude mcp remove kagi -s user` was run the same day.
 - 2026-08-26 — **Editors:** Zed stays; VS Code stays as a managed backup —
-  work needs the proprietary MSSQL extension
-  (absent from VSCodium), so home muscle-memory has value.
+  work needs the proprietary MSSQL extension (absent from VSCodium),
+  so home muscle-memory has value.
   Currently unmanaged: the `visual-studio-code` cask is optional
   (add it if VS Code should be day-1 on a new machine);
   `config/vscode/` Flexoki themes stay either way.
-- 2026-08-26 — **Emacs kept** despite 8.4 h/yr
-  (vs Zed 48 h):
+- 2026-08-26 — **Emacs kept** despite 8.4 h/yr (vs Zed 48 h):
   the Mac is now the OMSCS study machine
   (basic Emacs + org for notes/tasks, flakes for per-course dev envs —
   `templates.python-uv` is the first);
@@ -1221,12 +1224,12 @@ The remaining used strays are the Unmanaged list.
   (an ancestor of main; nothing orphaned).
 - 2026-08-08 —
   **`feature-colocation` is a design document, not a mergeable artifact** —
-  re-derive with `git mv`, never merge: three layouts in two days, its final
-  AGENTS.md describes an abandoned layout, its own stash reverts the headline
-  mechanism; against the post-landing tree the merge is modify/delete surgery on
-  the files the dirty work rewrote (shared/home/default.nix,
-  darwin/home/zsh.nix), with paneru and auto-rebuild placements now
-  contradictory.
+  re-derive with `git mv`, never merge: three layouts in two days,
+  its final AGENTS.md describes an abandoned layout,
+  its own stash reverts the headline mechanism;
+  against the post-landing tree the merge is modify/delete surgery on the files
+  the dirty work rewrote (shared/home/default.nix, darwin/home/zsh.nix),
+  with paneru and auto-rebuild placements now contradictory.
   Target shape = `stash@{0}` v4:
   flat `features/<name>/{default,home,darwin,nixos}.nix` + explicit
   `profiles/hm/*.nix`, `profiles/system/*.nix`, `roles/homelab/`.
@@ -1306,9 +1309,10 @@ Status as of 2026-09-24:
    rather than copied wholesale.
 6. **Magit presentation:** timestamped log margin, whole-hunk diff refinement,
    and optionally hidden untracked sections.
-7. **Optional packages:** (Jinx landed 2026-10-09 with the Writing section of
-   init.el.) string-inflection for identifier case cycling; Helpful for richer
-   command documentation.
+7. **Optional packages:**
+   (Jinx landed 2026-10-09 with the Writing section of init.el.)
+   string-inflection for identifier case cycling;
+   Helpful for richer command documentation.
    Avy and Vundo are already present; Eat is redundant with vterm,
    and undo-fu-session should not be combined with Vundo without an explicit
    replacement decision.

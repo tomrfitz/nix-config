@@ -8,8 +8,7 @@ Repo-wide rules are in the root `AGENTS.md`.
 
 `fortis` uses BatFi (cask), which needs a GUI session.
 A Mac that lists `modules/darwin/system/batt.nix` in `flake.nix`
-(`lenis`, headless)
-runs [batt](https://github.com/charlie0129/batt) instead,
+(`lenis`, headless) runs [batt](https://github.com/charlie0129/batt) instead,
 and `homebrew.nix` drops BatFi there. batt is a Homebrew formula
 (not in nixpkgs, checked 2026-11-10);
 nix-darwin runs its daemon

@@ -8,8 +8,7 @@ argument-hint: "[target]"
 Review the current changes for over-engineering
 and simplification opportunities.
 
-**Target:** `$1` if provided, else staged changes
-(`git diff --cached`);
+**Target:** `$1` if provided, else staged changes (`git diff --cached`);
 fall back to the working tree (`git diff`) if nothing is staged.
 
 Use the `subagent` tool to run one `reviewer` subagent over that diff.

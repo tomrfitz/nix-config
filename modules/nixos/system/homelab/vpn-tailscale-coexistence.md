@@ -42,8 +42,7 @@ and its CGNAT range (100.64.0.0/10) are not recognized as tunnel traffic.
   However, PID-based split tunneling _is_ needed for a separate problem —
   see Problem 3½ (bootstrap ordering).
 
-**Solution:** Create a separate nftables table
-(`inet mullvad-ts`)
+**Solution:** Create a separate nftables table (`inet mullvad-ts`)
 that marks Tailscale traffic with Mullvad's split-tunnel fwmarks.
 Mullvad's firewall recognizes these marks and allows the traffic through.
 Since this is a separate table, Mullvad can't wipe it during reconnects
@@ -143,8 +142,7 @@ How the rules work together:
 - **Outbound (replies):** Conntrack propagates the mark from the inbound leg
   for established connections
 - **Mullvad DNS:** Traffic to 100.64.0.7 is unaffected —
-  it arrives on `wg0-mullvad`
-  (not `tailscale0`)
+  it arrives on `wg0-mullvad` (not `tailscale0`)
   and is routed through the tunnel (not matched by the output CIDR rule)
 
 ## Problem 3½: Bootstrap ordering — tailscaled can't auth after restart
@@ -157,8 +155,7 @@ for bootstrap DNS servers.
 Tailscale stays in a logged-out state until Mullvad is manually disconnected.
 
 **Root cause:** The nftables rules from Problem 3 handle steady-state traffic,
-but they rely on either `tailscale0` existing
-(incoming chain)
+but they rely on either `tailscale0` existing (incoming chain)
 or tailscaled setting fwmark `0x80000` on its packets (outgoing chain).
 During initial authentication — before the tunnel is established —
 tailscaled's control plane traffic may not carry the fwmark,
@@ -190,9 +187,9 @@ PID-based and nftables approaches are complementary:
 **Symptoms:** Even with the interface-based nftables rules correctly in place,
 `resolvectl query github.com` times out.
 `ping 100.64.0.7` shows 100% packet loss.
-Meanwhile, the tunnel itself works fine — `ping 10.64.0.1`
-(tunnel gateway)
-responds, and `curl http://1.1.1.1` through the tunnel succeeds.
+Meanwhile, the tunnel itself works fine —
+`ping 10.64.0.1` (tunnel gateway) responds,
+and `curl http://1.1.1.1` through the tunnel succeeds.
 
 **Diagnosis:**
 
