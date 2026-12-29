@@ -29,7 +29,6 @@
       pear-desktop
 
       # fonts
-      aporetic
       # Obsidian's appearance.json still names Atkinson; drop with Obsidian.
       atkinson-hyperlegible-mono
       atkinson-hyperlegible-next

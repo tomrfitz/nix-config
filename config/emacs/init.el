@@ -144,7 +144,7 @@
 
 ;; Sarasa UI has 24 of 47 common IPA marks (no dental bridge, syllabic mark,
 ;; ring below...); Fixed has all 47. Unrouted, a mark falls to the first
-;; installed font that has it (Aporetic Sans, Helvetica). Only a frame's own
+;; installed font that has it (Helvetica). Only a frame's own
 ;; fontset is consulted for these, not the default one, so this runs per frame
 ;; (the daemon has none at init), and `prepend', since `append' loses to that
 ;; search.
