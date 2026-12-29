@@ -6,8 +6,8 @@
 }:
 let
   # Every Mac installs this list except a headless one, which names its own
-  # few casks (headless.nix). Rex, GlobalProtect and Honorlock have no cask
-  # and are installed by hand.
+  # few casks (headless.nix). GlobalProtect and Honorlock have no cask and are
+  # installed by hand.
   wanted =
     cask:
     let
@@ -71,6 +71,35 @@ in
       # dev tools
       "ghostty"
       "xcodes-app"
+      # Its upgrade step stops the Rex server, which ends every session, the one
+      # running nrsr included; the app updates itself. A switch to a config
+      # without this entry uninstalls Rex: push it before switching.
+      {
+        name = "rex-app@snapshot"; # the channel the app is set to
+        greedy = false;
+      }
+
+      # agent apps on trial: casks for now, though nixpkgs has some of them
+      "amp-app"
+      "antigravity"
+      "block-buzz" # Block's Buzz; the `buzz` cask is a transcription app
+      "claude-duet"
+      "cmux"
+      "herdr-app"
+      "opencode-desktop"
+      "pi-roam"
+      "t3-code"
+      # Upgrading these two stops their daemons and the sessions they hold;
+      # both update themselves.
+      {
+        name = "paseo";
+        greedy = false;
+      }
+      {
+        name = "stencil-tern"; # Tern
+        greedy = false;
+      }
+
       # communication
       "element"
       "signal"

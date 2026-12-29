@@ -68,7 +68,7 @@ let
       { app = "/System/Applications/Messages.app"; }
       { app = "/System/Applications/Mail.app"; }
       { app = "/Applications/Twilight.app"; }
-      # Installed by hand from Rex's private beta; no cask or nix package yet.
+      # fortis: a cask (homebrew.nix); lenis: installed by hand.
       { app = "/Applications/Rex.app"; }
     ];
 

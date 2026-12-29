@@ -50,8 +50,9 @@
       inputs.nixpkgs-stable.follows = "nixpkgs"; # only upstream's hydraJobs use it
     };
     # Rex's prebuilt flake, for the server on Linux hosts
-    # (modules/nixos/system/rex.nix). preview is the channel the Macs' Rex
-    # Beta app follows. https://www.superlogical.com/rex/docs/linux/installation
+    # (modules/nixos/system/rex.nix), on the preview channel; the Mac app has
+    # its own (fortis: snapshot, in homebrew.nix).
+    # https://www.superlogical.com/rex/docs/linux/installation
     rex = {
       url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";

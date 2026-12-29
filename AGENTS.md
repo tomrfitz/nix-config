@@ -101,7 +101,7 @@ but upgrades nothing, so the unattended 06:30 switch can finish
 (some cask upgrades need sudo).
 `nrs`, `nrsr` and `nrsl` then upgrade:
 `brew bundle` against `/etc/homebrew/Brewfile`
-(greedy, so self-updating casks too, except Microsoft's two)
+(greedy, so self-updating casks too, except those marked `greedy = false`)
 (`modules/darwin/system/homebrew.nix`).
 App Store apps install and upgrade at every activation through nix-darwin's
 `programs.mas` (`mas.nix`).
@@ -368,8 +368,13 @@ Two mechanisms, split by trust model:
 
 ### Rex
 
-The Macs run the Rex app, installed by hand, which bundles the `rex` CLI;
-a Linux host that lists `modules/nixos/system/rex.nix` in `flake.nix` runs a
+The Macs run the Rex app, which bundles the `rex` CLI and the server:
+a cask on `fortis` (`rex-app@snapshot` in `homebrew.nix`),
+installed by hand on `lenis`.
+Rex's own flake can't replace the cask: for a Mac it has the CLI
+(also as home-manager's `programs.rex`),
+not the app, and its server service needs systemd.
+A Linux host that lists `modules/nixos/system/rex.nix` in `flake.nix` runs a
 server from Rex's flake.
 Enrolment, tags, clients and restarts: `modules/nixos/system/AGENTS.md`.
 

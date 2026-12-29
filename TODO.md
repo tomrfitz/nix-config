@@ -898,8 +898,7 @@ so `programs.mas` can't declare it), GlobalProtect
 (Georgia Tech VPN),
 TinkerTool + BresinkSoftwareUpdater
 (no cask; kept for spotting new macOS settings),
-Subway Builder (paid, no cask), Tern (Stencil's terminal, closed beta), Xcode
-(via `xcodes`).
+Subway Builder (paid, no cask), Xcode (via `xcodes`).
 IINA and Pear Desktop are nix-installed
 (`modules/darwin/home/default.nix`;
 `pear-desktop` in `shared/home/desktop.nix` still builds
