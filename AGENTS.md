@@ -357,9 +357,17 @@ Two mechanisms, split by trust model:
   that must be available without user interaction
   (homelab API keys, tunnel tokens, VPN credentials).
   Age-encrypted in `secrets/`, decrypted to `/run/secrets/` at activation.
-  Each host's age key is derived from its SSH host key;
-  the admin key is a standalone age key
-  (`~/.config/sops/age/keys.txt` on the Macs).
+  Every recipient is a post-quantum age key
+  (`age1pq1…`, `age-keygen -pq`):
+  a host's is at `/var/lib/sops-nix/key.txt`,
+  made on that host before its first switch,
+  and the admin's is in `~/.config/sops/age/keys.txt` on the Macs.
+  Never add an X25519 (`age1…`) or SSH recipient beside them:
+  the repo is public, and one is enough to decrypt the file.
+  After changing recipients in `.sops.yaml`,
+  run `sops updatekeys` and then `sops rotate -i`:
+  `updatekeys` alone keeps the old data key,
+  which git history still holds under the old recipients.
   Edit with `sops secrets/<host>.yaml`:
   sops-nix reads `/` in a key name as YAML nesting, so write nested maps,
   and quote every value (a number-like one, such as a Mullvad account number,
