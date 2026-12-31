@@ -21,7 +21,11 @@
   sops = {
     defaultSopsFile = ../../secrets/trfwsl.yaml;
     defaultSopsFormat = "yaml";
-    age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+    # A post-quantum key made by hand (AGENTS.md § Secrets): an SSH host key
+    # only gives X25519, and one such recipient undoes the post-quantum ones.
+    # Activation fails while the file is missing.
+    age.keyFile = "/var/lib/sops-nix/key.txt";
+    age.sshKeyPaths = [ ];
   };
 
   services.ollama.enable = true;
