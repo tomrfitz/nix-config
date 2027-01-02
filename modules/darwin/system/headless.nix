@@ -21,6 +21,7 @@
     "1password"
     "chatgpt" # also the Codex app; the Codex CLI is nix's (programs.codex)
     "claude"
+    "rustdesk" # Screen Sharing is slow over the tailnet; AGENTS.md
   ];
   programs.mas.enable = lib.mkForce false;
 

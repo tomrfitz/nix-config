@@ -40,8 +40,8 @@ Never start both.
 It lists `modules/darwin/system/headless.nix`
 and `modules/darwin/home/headless.nix` in `flake.nix`:
 
-- It installs three casks
-  (1Password, ChatGPT and Claude; `homebrew.casks` in `headless.nix`),
+- It installs four casks
+  (1Password, ChatGPT, Claude and RustDesk; `homebrew.casks` in `headless.nix`),
   no App Store apps, no window manager and none of `desktop.nix`
   (Zed, Zen, Ghostty, Zotero and its MCP server, GUI apps, fonts):
   it keeps only what it uses without a screen,
